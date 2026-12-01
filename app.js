@@ -9,7 +9,7 @@
   const MAZO_PROPIO = 'Mis tarjetas'; // mazo por defecto para las tarjetas que agregás vos
   // Las tarjetas que trae la app están en catalogo.js (mazos, ejemplos y orden).
 
-  const AJUSTES_BASE = { newPerDay: 15, dirs: 'ambas', modo: 'tarjeta', mazo: '', viaje: '2026-12-22', audio: false, lastBackup: null };
+  const AJUSTES_BASE = { newPerDay: 15, dirs: 'ambas', modo: 'tarjeta', mazo: '', viaje: '2026-12-22', audio: false, lastBackup: null, voz: 'grabada', vozTelefono: '' };
 
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
@@ -119,9 +119,20 @@
   let vozPt = null;
   let ultimaFrase = null; // se guarda para que el navegador no la descarte a mitad de camino
 
+  // Voces en portugués del aparato, la mejor primero:
+  // Premium > Mejorada (Enhanced) > común, y Brasil antes que Portugal.
+  function vocesPortugues() {
+    if (!hayVoz) return [];
+    const puntaje = v => (/premium/i.test(v.name) ? 4 : /enhanced|mejorad|aprimorad|neural|natural/i.test(v.name) ? 3 : 0) +
+      (/^pt[-_]br/i.test(v.lang) ? 2 : 0) + (v.localService ? 0.5 : 0);
+    return speechSynthesis.getVoices().filter(v => /^pt/i.test(v.lang)).sort((a, b) => puntaje(b) - puntaje(a));
+  }
+
+  // La que elegiste en Ajustes; si no elegiste, la mejor que haya
   function buscarVoz() {
-    const voces = speechSynthesis.getVoices();
-    vozPt = voces.find(v => v.lang === 'pt-BR') || voces.find(v => /^pt[-_]br/i.test(v.lang)) || voces.find(v => /^pt/i.test(v.lang)) || null;
+    const voces = vocesPortugues();
+    vozPt = voces.find(v => v.voiceURI === aj().vozTelefono) || voces[0] || null;
+    if ($('#vista-ajustes').classList.contains('activa')) pintarVoces();
   }
   if (hayVoz) {
     buscarVoz();
@@ -137,6 +148,11 @@
 
   function hablar(texto) {
     if (!texto) return;
+    // Elegiste la voz del teléfono (por ejemplo, Luciana): se usa siempre que haya una en portugués
+    if (aj().voz === 'telefono' && hayVoz) {
+      if (!vozPt) buscarVoz();
+      if (vozPt) return hablarConVoz(texto);
+    }
     const nombre = nombreAudio(texto);
     if (!AUDIOS.has(nombre)) return hablarConVoz(texto);
     if (hayVoz && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
@@ -745,6 +761,7 @@
     $('#aj-dir').value = aj().dirs;
     $('#aj-viaje').value = aj().viaje || '';
     $('#aj-audio').checked = !!aj().audio;
+    pintarVoces();
     const u = aj().lastBackup;
     $('#ultimo-backup').textContent = u ? `Último backup: ${u.split('-').reverse().join('/')}` : 'Todavía no hiciste ningún backup.';
     pintarSync();
@@ -758,6 +775,30 @@
   $('#aj-viaje').addEventListener('change', e => { aj().viaje = e.target.value; guardar(); aviso('Fecha guardada'); });
   $('#aj-audio').addEventListener('change', e => { aj().audio = e.target.checked; guardar(); if (e.target.checked) hablar('Olá! Tudo bem?'); });
   $('#btn-probar-audio').addEventListener('click', () => hablar('Olá! Tudo bem?'));
+
+  // ----- Voz: grabada o la del teléfono -----
+  function pintarVoces() {
+    const voces = vocesPortugues();
+    const usaTelefono = aj().voz === 'telefono';
+    $('#aj-voz').value = usaTelefono ? 'telefono' : 'grabada';
+    const lista = $('#aj-voz-telefono');
+    lista.replaceChildren(...voces.map(v => new Option(`${v.name} (${v.lang})`, v.voiceURI)));
+    if (vozPt) lista.value = vozPt.voiceURI;
+    $('#campo-voz-telefono').hidden = !usaTelefono || !voces.length;
+    $('#voz-info').textContent = !usaTelefono
+      ? 'Suenan los audios grabados que trae la app.'
+      : voces.length
+        ? 'Habla la voz del teléfono que elegiste. Si no se escucha, sacá el teléfono del modo silencio.'
+        : 'Este aparato no tiene voces en portugués, así que suenan los audios grabados.';
+  }
+  $('#aj-voz').addEventListener('change', e => {
+    aj().voz = e.target.value; guardar(); buscarVoz(); pintarVoces();
+    hablar('Olá! Tudo bem?');
+  });
+  $('#aj-voz-telefono').addEventListener('change', e => {
+    aj().vozTelefono = e.target.value; guardar(); buscarVoz(); pintarVoces();
+    hablar('Olá! Tudo bem?');
+  });
 
   // ----- Backup -----
   async function exportar() {

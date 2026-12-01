@@ -191,6 +191,18 @@
           <input id="aj-audio" type="checkbox">
           <span>Leer en voz alta el portugués al aparecer</span>
         </label>
+        <label class="campo campo-voz">
+          <span>Voz</span>
+          <select id="aj-voz">
+            <option value="grabada">Grabada (la que trae la app)</option>
+            <option value="telefono">La de este teléfono (por ejemplo, Luciana)</option>
+          </select>
+        </label>
+        <label class="campo" id="campo-voz-telefono" hidden>
+          <span>Voz del teléfono</span>
+          <select id="aj-voz-telefono"></select>
+        </label>
+        <p id="voz-info" class="detalle chico"></p>
         <button id="btn-probar-audio" class="btn btn-secundario btn-ancho" type="button">🔊 Probar sonido</button>
       </div>
 
