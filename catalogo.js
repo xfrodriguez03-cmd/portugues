@@ -102,6 +102,17 @@ al6 | pousada | posada | en Pipa casi todo el alojamiento es pousada | A pousada
 al7 | ar-condicionado | aire acondicionado | | O quarto tem ar-condicionado? | ¿La habitación tiene aire acondicionado?
 al8 | toalha | toalla | | Pode me dar uma toalha de praia? | ¿Me podés dar una toalla de playa?
 
+## Social
+so7 | brasileiro | brasileño | femenino: brasileira | Você é brasileiro? | ¿Sos brasileño?
+so8 | autopeças | repuestos de auto | loja de autopeças = casa de repuestos | Trabalho numa loja de autopeças. | Trabajo en una casa de repuestos.
+
+## Gramática
+gr9 | me acompanhar | acompañarme | en Brasil el "me" va antes del verbo | Você quer me acompanhar? | ¿Querés acompañarme?
+gr10 | Deixa eu ver. | Dejame ver. | en Brasil se dice "deixa eu ver"; "deixa-me" suena a Portugal | Deixa eu ver o cardápio. | Dejame ver la carta.
+
+## Números y horarios
+nu8 | às dez da manhã | a las diez de la mañana | no se usa a.m. / p.m. | A gente se encontra às dez da manhã. | Nos encontramos a las diez de la mañana.
+
 ## Comer y pagar
 cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | | Quanto fica tudo junto? | ¿Cuánto es todo junto?
 cp2 | Aceita Pix? / Qual é a chave Pix? | ¿Aceptás Pix? / ¿Cuál es la clave Pix? | Pix = transferencia al instante, la usa todo Brasil | Aceita Pix ou só dinheiro? | ¿Aceptás Pix o solo efectivo?
