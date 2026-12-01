@@ -146,23 +146,38 @@
   const MARCAS = { '\u0301': '1', '\u0300': '2', '\u0302': '3', '\u0303': '4', '\u0327': '5' };
   const nombreAudio = t => Array.from(String(t).toLowerCase().normalize('NFD'), ch => MARCAS[ch] || (/[a-z0-9]/.test(ch) ? ch : '-')).join('').replace(/-+/g, '-').replace(/^-|-$/g, '');
 
-  function hablar(texto) {
-    if (!texto) return;
-    // Elegiste la voz del teléfono (por ejemplo, Luciana): se usa siempre que haya una en portugués
-    if (aj().voz === 'telefono' && hayVoz) {
-      if (!vozPt) buscarVoz();
-      if (vozPt) return hablarConVoz(texto);
-    }
+  // Qué pasó la última vez que habló la voz del teléfono (se muestra en Ajustes)
+  let diagVoz = '';
+  function anotarVoz(txt) {
+    diagVoz = txt;
+    if ($('#vista-ajustes').classList.contains('activa')) pintarVoces();
+  }
+
+  // Reproduce el audio grabado, si existe. Devuelve false si esa frase no tiene audio.
+  function reproducirGrabado(texto, siFalla) {
     const nombre = nombreAudio(texto);
-    if (!AUDIOS.has(nombre)) return hablarConVoz(texto);
+    if (!AUDIOS.has(nombre)) return false;
     if (hayVoz && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
     reproductor.pause();
     reproductor.src = 'audio/' + nombre + '.mp3';
     const p = reproductor.play();
-    if (p && p.catch) p.catch(() => hablarConVoz(texto));
+    if (p && p.catch) p.catch(() => siFalla && siFalla());
+    return true;
   }
 
-  function hablarConVoz(texto) {
+  function hablar(texto) {
+    if (!texto) return;
+    // Elegiste la voz del teléfono (por ejemplo, Luciana): se usa si hay una en portugués,
+    // y si falla, suena la grabada.
+    if (aj().voz === 'telefono' && hayVoz) {
+      if (!vozPt) buscarVoz();
+      if (vozPt) return hablarConVoz(texto, true);
+    }
+    if (!reproducirGrabado(texto, () => hablarConVoz(texto, false))) hablarConVoz(texto, false);
+  }
+
+  // conPlanB: si la voz del teléfono no arranca o falla, usar el audio grabado
+  function hablarConVoz(texto, conPlanB) {
     if (!hayVoz) return aviso('Esto no tiene audio grabado y este navegador no puede leer en voz alta.');
     if (!vozPt) buscarVoz();
     if (!vozPt && speechSynthesis.getVoices().length) {
@@ -176,9 +191,29 @@
     if (vozPt) u.voice = vozPt;
     u.rate = 0.9;
     let arranco = false;
-    u.onstart = () => { arranco = true; };
+    let resuelto = false;
+    const quien = vozPt ? vozPt.name : 'la voz por defecto';
+    const inicio = Date.now();
+    // Plan B: la voz del teléfono no habló → suena la grabada (si esa frase tiene audio)
+    const planB = motivo => {
+      if (resuelto) return;
+      resuelto = true;
+      anotarVoz(`${quien}: ${motivo}`);
+      if (conPlanB && reproducirGrabado(texto)) return aviso('La voz del teléfono no habló: usé la grabada');
+      aviso(esIOS ? '¿No se escucha? Sacá el iPhone del modo silencio y subí el volumen.' : 'No pude leer la palabra en voz alta.');
+    };
+    anotarVoz(`probando con ${quien}…`);
+    u.onstart = () => { arranco = true; anotarVoz(`${quien}: arrancó`); };
+    u.onend = () => {
+      const seg = (Date.now() - inicio) / 1000;
+      // Si "terminó" casi al instante con una frase de verdad, en realidad no habló
+      if (seg < 0.3 && texto.length > 3) return planB(`terminó enseguida sin hablar (${seg.toFixed(1)} s)`);
+      resuelto = true;
+      anotarVoz(`${quien}: habló y terminó (${seg.toFixed(1)} s)`);
+    };
     u.onerror = e => {
-      if (e.error !== 'interrupted' && e.error !== 'canceled') aviso('No pude leer la palabra en voz alta.');
+      if (e.error === 'interrupted' || e.error === 'canceled') return;
+      planB(`dio error "${e.error}"`);
     };
     ultimaFrase = u;
     // Safari a veces descarta lo que se pide justo después de cancelar: si estaba hablando, espero un poquito.
@@ -191,8 +226,11 @@
       speechSynthesis.speak(u);
     }
     setTimeout(() => {
-      if (!arranco && ultimaFrase === u) aviso(esIOS ? '¿No se escucha? Sacá el iPhone del modo silencio y subí el volumen.' : 'No pude leer la palabra en voz alta.');
-    }, 2500);
+      if (!arranco && ultimaFrase === u) {
+        speechSynthesis.cancel();
+        planB('no arrancó en 2 segundos');
+      }
+    }, 2000);
   }
 
   // ================= Navegación =================
@@ -785,11 +823,14 @@
     lista.replaceChildren(...voces.map(v => new Option(`${v.name} (${v.lang})`, v.voiceURI)));
     if (vozPt) lista.value = vozPt.voiceURI;
     $('#campo-voz-telefono').hidden = !usaTelefono || !voces.length;
-    $('#voz-info').textContent = !usaTelefono
+    $('#voz-info').textContent = (!usaTelefono
       ? 'Suenan los audios grabados que trae la app.'
       : voces.length
-        ? 'Habla la voz del teléfono que elegiste. Si no se escucha, sacá el teléfono del modo silencio.'
-        : 'Este aparato no tiene voces en portugués, así que suenan los audios grabados.';
+        ? 'Habla la voz del teléfono que elegiste; si no habla, suena la grabada.'
+        : 'Este aparato no tiene voces en portugués, así que suenan los audios grabados.') +
+      // Diagnóstico (para revisar por qué no suena una voz)
+      ` · Voces en portugués: ${voces.length} de ${hayVoz ? speechSynthesis.getVoices().length : 0}` +
+      (diagVoz ? ` · Última prueba: ${diagVoz}` : '');
   }
   $('#aj-voz').addEventListener('change', e => {
     aj().voz = e.target.value; guardar(); buscarVoz(); pintarVoces();
