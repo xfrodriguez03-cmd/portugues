@@ -243,6 +243,28 @@ prueba('aplicarlo dos veces, o sincronizar dos aparatos, da lo mismo', () => {
   assert.ok(ab.cards.some(c => c.pt === 'saudade'));
 });
 
+console.log('Exportar resultados de la sesión');
+prueba('arma el resumen con lo que respondiste en cada tarjeta', () => {
+  const h = [
+    { pt: 'mala', deck: 'Falsos amigos', dir: 'pt-es', nota: 2, nueva: false },
+    { pt: 'Tem troco?', deck: 'Comer y pagar', dir: 'pt-es', nota: 0, nueva: true },
+    { pt: 'polvo', deck: 'Falsos amigos', dir: 'es-pt', nota: 1, nueva: false },
+    { pt: 'pousada', deck: 'Alojamiento', dir: 'pt-es', nota: 2, nueva: true },
+    { pt: 'Tem troco?', deck: 'Comer y pagar', dir: 'pt-es', nota: 2, nueva: false },
+  ];
+  const t = S.resumenSesion(h, { fecha: new Date(2026, 10, 30, 22, 31), modo: 'tarjeta', racha: 2 });
+  assert.ok(t.includes('lunes 30/11, 22:31'));
+  assert.ok(t.includes('Total: 4 tarjetas · primer intento: ✅ 2 la sabía · 🤔 1 más o menos · ❌ 1 no la sabía · Racha: 2 días'));
+  assert.ok(t.includes('NUEVAS (2)') && t.includes('REPASOS (2)'));
+  assert.ok(t.includes('❌ No la sabía, y después me salió (1):\n- Comer y pagar: Tem troco?'));
+  assert.ok(t.includes('🤔 Más o menos (1):\n- Falsos amigos: polvo (español → portugués)'));
+  assert.ok(t.trim().endsWith('=== FIN ==='));
+});
+prueba('si la fallaste y cerraste antes de sacarla, queda pendiente', () => {
+  const t = S.resumenSesion([{ pt: 'esperto', deck: 'Falsos amigos', dir: 'pt-es', nota: 0, nueva: false }], { fecha: new Date(), practica: true });
+  assert.ok(t.includes('⏳ No la sabía y quedó pendiente (1)') && t.includes('práctica libre'));
+});
+
 console.log('Racha y aprendidas');
 prueba('racha de 3 días', () => assert.strictEqual(S.racha(['2026-11-22', '2026-11-23', H], H), 3));
 prueba('la racha sigue viva si estudiaste ayer', () => assert.strictEqual(S.racha(['2026-11-22', '2026-11-23'], H), 2));

@@ -406,6 +406,59 @@
     return e;
   }
 
+  // ---------- Resultados de una sesión, para exportar ----------
+  // historial: [{ pt, deck, dir, nota, nueva }] en el orden en que respondiste
+  // (una misma tarjeta aparece varias veces si la fallaste y volvió).
+  // meta: { fecha (Date), practica, modo, mazo, racha }
+  function resumenSesion(historial, meta) {
+    const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const f = meta.fecha || new Date();
+    const hora = String(f.getHours()).padStart(2, '0') + ':' + String(f.getMinutes()).padStart(2, '0');
+    const porTarjeta = new Map();
+    for (const r of historial) {
+      const k = r.pt + '|' + r.dir;
+      if (!porTarjeta.has(k)) porTarjeta.set(k, { pt: r.pt, deck: r.deck || 'Sin mazo', dir: r.dir, nueva: !!r.nueva, notas: [] });
+      porTarjeta.get(k).notas.push(r.nota);
+    }
+    const tarjetas = Array.from(porTarjeta.values());
+    const nombre = t => t.pt + (t.dir === 'es-pt' ? ' (español → portugués)' : '');
+    const lineas = lista => {
+      if (!lista.length) return '- ninguna';
+      const grupos = new Map();
+      for (const t of lista) {
+        if (!grupos.has(t.deck)) grupos.set(t.deck, []);
+        grupos.get(t.deck).push(nombre(t));
+      }
+      return Array.from(grupos, ([mazo, ps]) => `- ${mazo}: ${ps.join(', ')}`).join('\n');
+    };
+    const bloque = (titulo, lista) => {
+      const bien = lista.filter(t => t.notas[0] === 2);
+      const medio = lista.filter(t => t.notas[0] === 1);
+      const malSalio = lista.filter(t => t.notas[0] === 0 && t.notas.some(n => n > 0));
+      const malPend = lista.filter(t => t.notas[0] === 0 && !t.notas.some(n => n > 0));
+      let txt = `${titulo} (${lista.length})\n` +
+        `✅ La sabía (${bien.length}):\n${lineas(bien)}\n` +
+        `🤔 Más o menos (${medio.length}):\n${lineas(medio)}\n` +
+        `❌ No la sabía, y después me salió (${malSalio.length}):\n${lineas(malSalio)}`;
+      if (malPend.length) txt += `\n⏳ No la sabía y quedó pendiente (${malPend.length}):\n${lineas(malPend)}`;
+      return txt;
+    };
+    const primeros = [0, 0, 0];
+    tarjetas.forEach(t => { primeros[t.notas[0]] += 1; });
+    const nuevas = tarjetas.filter(t => t.nueva);
+    const repasos = tarjetas.filter(t => !t.nueva);
+    const partes = [
+      `=== RESULTADOS DE SESIÓN: ${DIAS[f.getDay()]} ${f.getDate()}/${f.getMonth() + 1}, ${hora} (app de tarjetas) ===`,
+      `Tipo: ${meta.practica ? 'práctica libre (no cambia las fechas de repaso)' : 'repaso del día'} · Modo: ${meta.modo === 'quiz' ? 'Quiz' : 'Tarjeta'} · Mazo: ${meta.mazo || 'todos'}`,
+      `Total: ${tarjetas.length} tarjetas · primer intento: ✅ ${primeros[2]} la sabía · 🤔 ${primeros[1]} más o menos · ❌ ${primeros[0]} no la sabía` +
+        (meta.racha != null ? ` · Racha: ${meta.racha} ${meta.racha === 1 ? 'día' : 'días'}` : ''),
+    ];
+    if (nuevas.length) partes.push('', bloque('NUEVAS', nuevas));
+    if (repasos.length) partes.push('', bloque(meta.practica ? 'PRACTICADAS' : 'REPASOS', repasos));
+    partes.push('=== FIN ===');
+    return partes.join('\n');
+  }
+
   // ---------- Utilidades ----------
   function mezclar(arr, rng) {
     rng = rng || Math.random;
@@ -423,7 +476,7 @@
     progresoNuevo, clave, calificar, textoIntervalo,
     armarCola, armarPractica, estaAprendida, racha,
     respuesta, opcionesQuiz, parsearTexto, mezclar, combinarDatos, progresoMasNuevo,
-    parsearCatalogo, aplicarCatalogo,
+    parsearCatalogo, aplicarCatalogo, resumenSesion,
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = SRS;

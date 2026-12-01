@@ -290,7 +290,7 @@
       cola = intercalar(c.repasos, c.nuevas);
     }
     if (!cola.length) return;
-    sesion = { cola, total: cola.length, terminadas: 0, resultados: [0, 0, 0], modo: aj().modo, practica: !!practica };
+    sesion = { cola, total: cola.length, terminadas: 0, resultados: [0, 0, 0], modo: aj().modo, practica: !!practica, mazo: aj().mazo || '', historial: [] };
     $('#fin').hidden = true;
     mostrarVista('estudio');
     mostrarActual();
@@ -439,8 +439,11 @@
     if (!s || !s.cola.length) return;
     const item = s.cola.shift();
     const f = hoy();
+    // Anoto la respuesta para poder exportar los resultados al terminar
+    const k0 = SRS.clave(item.card.id, item.dir);
+    s.historial.push({ pt: item.card.pt, deck: item.card.deck, dir: item.dir, nota, nueva: (estado.progress[k0] || SRS.progresoNuevo()).state === 'new' });
     if (!s.practica) {
-      const k = SRS.clave(item.card.id, item.dir);
+      const k = k0;
       const p = estado.progress[k] || SRS.progresoNuevo();
       const log = registroHoy();
       if (p.state === 'new') log.nuevas += 1; else log.repasos += 1;
@@ -516,8 +519,32 @@
     $('#fin-resumen').textContent = `✅ ${bien} la sabía · 🤔 ${medio} más o menos · ❌ ${mal} no la sabía. Racha: ${racha} ${racha === 1 ? 'día' : 'días'} 🔥`;
     $('#btn-practicar-mas').hidden = quedanHoy > 0 || !hayParaPracticar();
     $('#btn-practicar-mas').textContent = sesion.practica ? '🔁 Otra tanda de práctica' : '🔁 Seguir practicando';
+    sesion.textoResultados = SRS.resumenSesion(sesion.historial, { fecha: new Date(), practica: sesion.practica, modo: sesion.modo, mazo: sesion.mazo, racha });
     sincronizar();
   }
+
+  // ----- Exportar los resultados de la sesión (para pasárselos al profe) -----
+  $('#btn-exportar-sesion').addEventListener('click', () => {
+    if (!sesion || !sesion.textoResultados) return;
+    $('#resultados-texto').value = sesion.textoResultados;
+    $('#btn-compartir-resultados').hidden = !navigator.share;
+    $('#dlg-resultados').showModal();
+  });
+  $('#btn-copiar-resultados').addEventListener('click', async () => {
+    const area = $('#resultados-texto');
+    try {
+      await navigator.clipboard.writeText(area.value);
+    } catch (e) {
+      area.focus(); area.select(); // plan B para navegadores viejos
+      try { document.execCommand('copy'); } catch (e2) { return aviso('No pude copiarlo: seleccioná el texto a mano'); }
+    }
+    aviso('Resultados copiados ✅');
+  });
+  $('#btn-compartir-resultados').addEventListener('click', async () => {
+    try {
+      await navigator.share({ title: 'Resultados de la sesión', text: $('#resultados-texto').value });
+    } catch (e) { /* si cancelás, no pasa nada */ }
+  });
 
   // Teclado (para probar en la compu): espacio da vuelta, 1-2-3 califica
   document.addEventListener('keydown', e => {

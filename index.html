@@ -147,6 +147,7 @@
         <h2 id="fin-titulo">¡Terminaste por hoy!</h2>
         <p id="fin-resumen" class="detalle"></p>
         <button id="btn-practicar-mas" class="btn btn-primario btn-grande" type="button" hidden>🔁 Seguir practicando</button>
+        <button id="btn-exportar-sesion" class="btn btn-secundario btn-grande" type="button">📤 Exportar resultados</button>
         <button id="btn-volver" class="btn btn-secundario btn-grande" type="button">Volver al inicio</button>
       </div>
     </section>
@@ -278,6 +279,20 @@
       <div class="fila-botones">
         <button type="button" class="btn btn-secundario" data-cerrar>Cancelar</button>
         <button type="submit" class="btn btn-primario">Importar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ventana: resultados de la sesión -->
+  <dialog id="dlg-resultados">
+    <form method="dialog">
+      <h2>Resultados de la sesión</h2>
+      <p class="detalle chico">Copialo y pegalo en el chat con tu profe.</p>
+      <textarea id="resultados-texto" rows="14" readonly></textarea>
+      <div class="fila-botones">
+        <button type="button" class="btn btn-secundario" data-cerrar>Cerrar</button>
+        <button id="btn-compartir-resultados" type="button" class="btn btn-secundario">Compartir</button>
+        <button id="btn-copiar-resultados" type="button" class="btn btn-primario">📋 Copiar</button>
       </div>
     </form>
   </dialog>
