@@ -112,6 +112,15 @@ gr10 | Deixa eu ver. | Dejame ver. | en Brasil se dice "deixa eu ver"; "deixa-me
 
 ## Números y horarios
 nu8 | às dez da manhã | a las diez de la mañana | no se usa a.m. / p.m. | A gente se encontra às dez da manhã. | Nos encontramos a las diez de la mañana.
+nu9 | no dia | el día (en fechas) | no dia 22 de dezembro (no "el 22", ni "no dezembre") | Eu viajo no dia 22 de dezembro. | Viajo el 22 de diciembre.
+
+## Gramática
+gr11 | ainda não | todavía no | va antes del verbo; "todavia" es "sin embargo" | Ainda não fui ao Brasil. | Todavía no fui a Brasil.
+gr12 | gostar de | gustar | siempre lleva "de": "De qual você gosta?" | Eu gosto de praia. | Me gusta la playa.
+gr13 | já que | ya que | igual que en español | Já que vai chover, vamos ficar no hostel. | Ya que va a llover, quedémonos en el hostel.
+gr14 | ainda bem | menos mal / por suerte | expresa alivio | Ainda bem que você avisou! | ¡Menos mal que avisaste!
+gr15 | até já | ya vuelvo / hasta ahora | despedida corta | Vou ao mercado. Até já! | Voy al súper. ¡Ya vuelvo!
+gr16 | já, já | en un ratito | uso informal | O almoço fica pronto já, já. | El almuerzo está listo en un ratito.
 
 ## Comer y pagar
 cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | | Quanto fica tudo junto? | ¿Cuánto es todo junto?
