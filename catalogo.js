@@ -140,6 +140,9 @@ mv8 | próximo | próximo / siguiente | la X suena S: "prósimu" | Que horas sai
 ## Playa y actividades
 pl11 | batismo de mergulho | bautismo de buceo | lo vas a escuchar en Maracajaú | Quanto custa o batismo de mergulho? | ¿Cuánto sale el bautismo de buceo?
 
+## Alojamiento
+al9 | fraco | débil / flojo | lo contrario es forte | O sinal do wi-fi tá fraco. | La señal del wifi está débil.
+
 ## Comer y pagar
 cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | | Quanto fica tudo junto? | ¿Cuánto es todo junto?
 cp2 | Aceita Pix? / Qual é a chave Pix? | ¿Aceptás Pix? / ¿Cuál es la clave Pix? | Pix = transferencia al instante, la usa todo Brasil | Aceita Pix ou só dinheiro? | ¿Aceptás Pix o solo efectivo?
