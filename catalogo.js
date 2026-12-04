@@ -122,6 +122,24 @@ gr14 | ainda bem | menos mal / por suerte | expresa alivio | Ainda bem que você
 gr15 | até já | ya vuelvo / hasta ahora | despedida corta | Vou ao mercado. Até já! | Voy al súper. ¡Ya vuelvo!
 gr16 | já, já | en un ratito | uso informal | O almoço fica pronto já, já. | El almuerzo está listo en un ratito.
 
+## Social
+so9 | e aí? | ¿qué onda? / ¿cómo va? | saludo informal; más común que olá | E aí, tudo bem? | ¿Qué onda, todo bien?
+so10 | Quais as novidades? | ¿qué hay de nuevo? | también: O que você me conta? (con el "me") | Oi, Franco! Quais as novidades? | ¡Hola, Franco! ¿Qué hay de nuevo?
+so11 | bons sonhos | dulces sueños | se dice "bons sóñus" | Boa noite e bons sonhos! | ¡Buenas noches y dulces sueños!
+
+## Supervivencia
+sv8 | caixa eletrônico | cajero automático | la X suena SH: "káisha" | Onde tem um caixa eletrônico? | ¿Dónde hay un cajero automático?
+
+## Comer y pagar
+cp13 | peixe | pescado | la X suena SH: "péishi" | Vou querer o peixe, por favor. | Voy a querer el pescado, por favor.
+cp14 | abacaxi | ananá | la X suena SH: "abakashí" | Tem suco de abacaxi? | ¿Hay jugo de ananá?
+
+## Moverse
+mv8 | próximo | próximo / siguiente | la X suena S: "prósimu" | Que horas sai o próximo ônibus? | ¿A qué hora sale el próximo colectivo?
+
+## Playa y actividades
+pl11 | batismo de mergulho | bautismo de buceo | lo vas a escuchar en Maracajaú | Quanto custa o batismo de mergulho? | ¿Cuánto sale el bautismo de buceo?
+
 ## Comer y pagar
 cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | | Quanto fica tudo junto? | ¿Cuánto es todo junto?
 cp2 | Aceita Pix? / Qual é a chave Pix? | ¿Aceptás Pix? / ¿Cuál es la clave Pix? | Pix = transferencia al instante, la usa todo Brasil | Aceita Pix ou só dinheiro? | ¿Aceptás Pix o solo efectivo?
