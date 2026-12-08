@@ -143,6 +143,37 @@ pl11 | batismo de mergulho | bautismo de buceo | lo vas a escuchar en Maracajaú
 ## Alojamiento
 al9 | fraco | débil / flojo | lo contrario es forte | O sinal do wi-fi tá fraco. | La señal del wifi está débil.
 
+## Gramática
+gr17 | tudo | todo (todas las cosas) | "todo" en portugués es "entero": o dia todo | Tudo bem, tudo ótimo, tudo legal! | ¡Todo bien, todo genial, todo piola!
+gr18 | de Natal / em Pipa / pra Pipa | de Natal / en Pipa / a Pipa | las ciudades van sin artículo; los países sí lo llevan: do Brasil | Eles são de Natal e moram em Pipa. | Son de Natal y viven en Pipa.
+
+## Playa y actividades
+pl12 | ficar de olho | vigilar / tener el ojo puesto | muy usado en la playa | Pode ficar de olho nas minhas coisas? | ¿Me mirás las cosas?
+pl13 | barraca | puesto de playa | ahí alquilás sombrilla y reposera | Essa barraca tem cadeira? | ¿Este puesto tiene reposeras?
+pl14 | de graça | gratis | en las barracas, si consumís | O guarda-sol é de graça se eu consumir? | ¿La sombrilla es gratis si consumo?
+
+## Comer y pagar
+cp15 | latinha | lata de cerveza | diminutivo de lata | Me vê uma latinha bem gelada. | Dame una latita bien fría.
+cp16 | Deu quanto? | ¿Cuánto salió? | para el total de la cuenta | Deu quanto a corrida? | ¿Cuánto salió el viaje?
+cp17 | Só isso | nada más / eso es todo | en bares y negocios | Só isso, obrigado. | Nada más, gracias.
+
+## Falsos amigos
+fa9 | pronto | listo | "listo" en portugués es vivo, inteligente | Estou pronto pra praia! | ¡Estoy listo para la playa!
+
+## Social
+so12 | mano | hermano, amigo | informal, entre amigos | E aí, mano, tudo legal? | ¿Qué onda, hermano, todo bien?
+so13 | moço | joven / señor | para hablarle a un desconocido con respeto | Oi, moço, tudo bem? | Hola, señor, ¿todo bien?
+so14 | estou de volta | estoy de vuelta | de novo = otra vez | Agora sim, estou de volta! | ¡Ahora sí, estoy de vuelta!
+so15 | fica à vontade | ponete cómodo | te lo dicen al recibirte | Senta aqui, fica à vontade. | Sentate acá, ponete cómodo.
+so16 | ligação | llamada / conexión | ão nasal: "ligasãu" | Me faz uma ligação amanhã. | Llamame mañana.
+
+## Alojamiento
+al10 | janela | ventana | la J suena como la LL porteña: "yanéla" | Pode fechar a janela? | ¿Podés cerrar la ventana?
+al11 | ligar o ar-condicionado | prender el aire | ligar también es llamar; desligar = apagar | Pode ligar o ar-condicionado? | ¿Podés prender el aire?
+
+## Nordeste
+ne9 | sotaque | acento (de una región) | o sotaque nordestino | Eu gosto do sotaque nordestino. | Me gusta el acento nordestino.
+
 ## Comer y pagar
 cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | | Quanto fica tudo junto? | ¿Cuánto es todo junto?
 cp2 | Aceita Pix? / Qual é a chave Pix? | ¿Aceptás Pix? / ¿Cuál es la clave Pix? | Pix = transferencia al instante, la usa todo Brasil | Aceita Pix ou só dinheiro? | ¿Aceptás Pix o solo efectivo?
