@@ -174,6 +174,22 @@ al11 | ligar o ar-condicionado | prender el aire | ligar también es llamar; des
 ## Nordeste
 ne9 | sotaque | acento (de una región) | o sotaque nordestino | Eu gosto do sotaque nordestino. | Me gusta el acento nordestino.
 
+## Social
+so17 | gringo | extranjero | en Brasil, cualquier extranjero, sin mala onda | Pelo sotaque, você é gringo! | ¡Por el acento, sos extranjero!
+so18 | barzinho | barcito | gostar de barzinho, sin artículo | Eu gosto de barzinho com música ao vivo. | Me gustan los barcitos con música en vivo.
+so19 | arroba | arroba (@) | para decir usuarios de redes | Meu Instagram é arroba franco. | Mi Instagram es arroba franco.
+so20 | a gente se fala | hablamos / nos vemos | despedida; más informal: falou! | Beleza, a gente se fala! | ¡Dale, hablamos!
+so21 | não esquenta | no te hagas problema | informal | Não esquenta, amanhã a gente estuda. | No te hagas problema, mañana estudiamos.
+
+## Gramática
+gr19 | além de | además de | -ém nasal: "aléin" | Além de surfar, quero mergulhar. | Además de surfear, quiero bucear.
+
+## Verbos
+vb16 | achar | opinar / creer / encontrar | eu acho que sim = creo que sí | O que você tá achando de Pipa? | ¿Qué te está pareciendo Pipa?
+
+## Números y horarios
+nu10 | A que horas? | ¿A qué hora? | siempre "horas", en plural | A que horas sai o barco? | ¿A qué hora sale el barco?
+
 ## Comer y pagar
 cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | | Quanto fica tudo junto? | ¿Cuánto es todo junto?
 cp2 | Aceita Pix? / Qual é a chave Pix? | ¿Aceptás Pix? / ¿Cuál es la clave Pix? | Pix = transferencia al instante, la usa todo Brasil | Aceita Pix ou só dinheiro? | ¿Aceptás Pix o solo efectivo?
