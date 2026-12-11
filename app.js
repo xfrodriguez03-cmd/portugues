@@ -373,6 +373,7 @@
     $('#calificar').hidden = true;
     $('#seguir').hidden = true;
     $('#explicacion').hidden = true;
+    $('#ejemplo').hidden = true;
 
     if (!s.cola.length) return terminar();
 
@@ -430,6 +431,7 @@
     if (estabaDeFrente && $('#calificar').hidden) {
       $('#calificar').hidden = false;
       const item = sesion.cola[0];
+      mostrarEjemplo(item.card);
       if (aj().audio && item.dir === 'es-pt') hablar(item.card.pt);
     }
   }
@@ -473,6 +475,7 @@
     });
     const item = sesion.cola[0];
     if (item.card.note) $('#quiz-nota').textContent = '💡 ' + item.card.note;
+    mostrarEjemplo(item.card);
     if (aj().audio && item.dir === 'es-pt') hablar(item.card.pt);
     if (b.dataset.correcta === 'true') {
       $('#calificar').hidden = false; // acertaste: decís si la sabías o fue suerte
@@ -480,6 +483,9 @@
       b.classList.add('incorrecta');
       $('#seguir').hidden = false;    // erraste: cuenta como "No la sabía"
     }
+    // Con el ejemplo abajo, que los botones no queden cortados
+    const botones2 = $('#calificar').hidden ? $('#seguir') : $('#calificar');
+    botones2.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
   $('#btn-seguir').addEventListener('click', () => calificarActual(0));
 
@@ -535,9 +541,22 @@
     contenedor.append(frase.slice(ultimo));
   }
 
+  // ----- Ejemplo debajo de la respuesta (siempre, la sepas o no) -----
+  function mostrarEjemplo(card) {
+    const caja = $('#ejemplo');
+    caja.hidden = !card.ex;
+    if (!card.ex) return;
+    resaltar($('#ej-ex'), card.ex, card.pt);
+    $('#ej-exes').textContent = card.exEs || '';
+  }
+  $('#ej-audio').addEventListener('click', () => {
+    if (sesion && sesion.cola.length && sesion.cola[0].card.ex) hablar(sesion.cola[0].card.ex);
+  });
+
   let explicando = null;
   function mostrarExplicacion(card) {
     explicando = card;
+    $('#ejemplo').hidden = true;
     $('#zona-tarjeta').hidden = true;
     $('#zona-quiz').hidden = true;
     $('#calificar').hidden = true;
@@ -561,6 +580,7 @@
   $('#exp-audio-ex').addEventListener('click', () => explicando && hablar(explicando.ex));
 
   function terminar() {
+    $('#ejemplo').hidden = true;
     $('#zona-tarjeta').hidden = true;
     $('#zona-quiz').hidden = true;
     $('#direccion').textContent = '';

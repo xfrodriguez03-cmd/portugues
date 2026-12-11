@@ -131,6 +131,15 @@
         <button id="btn-entendido" class="btn btn-primario btn-grande btn-ancho" type="button">Entendido, seguir</button>
       </div>
 
+      <!-- Ejemplo: aparece siempre al ver la respuesta, la sepas o no -->
+      <div id="ejemplo" class="panel ejemplo" hidden>
+        <div class="ejemplo-fila">
+          <p id="ej-ex" class="ej-ex" lang="pt-BR"></p>
+          <button id="ej-audio" class="btn-audio" type="button" aria-label="Escuchar la oración">🔊</button>
+        </div>
+        <p id="ej-exes" class="exp-exes"></p>
+      </div>
+
       <!-- Calificación -->
       <div id="calificar" class="calificar" hidden>
         <button class="btn btn-mal" type="button" data-nota="0"><b>No la sabía</b><small data-int="0"></small></button>

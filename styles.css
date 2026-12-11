@@ -194,6 +194,12 @@ body.sin-voz .btn-audio { display: none; }
 .explicacion > .etiqueta { text-align: center; }
 .exp-panel { display: flex; flex-direction: column; gap: 8px; }
 .exp-palabra { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ejemplo { margin-top: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.ejemplo-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ej-ex { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 600; }
+.ej-ex mark { background: rgba(250, 204, 21, .22); color: var(--amarillo); border-radius: 6px; padding: 0 4px; }
+.ejemplo .btn-audio { flex: none; width: 44px; height: 44px; font-size: 19px; }
+.ejemplo .exp-exes { margin: 0; }
 .exp-es { margin: 0; font-size: 20px; color: #bbf7d0; font-weight: 600; }
 .exp-ex { margin: 0; font-size: 21px; line-height: 1.45; font-weight: 600; }
 .exp-ex mark { background: rgba(250, 204, 21, .22); color: var(--amarillo); border-radius: 6px; padding: 0 4px; }
