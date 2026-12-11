@@ -234,7 +234,16 @@
   }
 
   // ================= Navegación =================
+  let hayVersionNueva = false;
+  function recargarSiSePuede() {
+    if (!hayVersionNueva || sesion) return;
+    if (!$('#vista-inicio').classList.contains('activa')) return;
+    if (document.querySelector('dialog[open]')) return;
+    location.reload();
+  }
+
   function mostrarVista(nombre) {
+    if (nombre === 'inicio' && hayVersionNueva && !sesion && !document.querySelector('dialog[open]')) return location.reload();
     $$('.vista').forEach(v => v.classList.toggle('activa', v.id === 'vista-' + nombre));
     $$('#pestanas button').forEach(b => b.classList.toggle('activa', b.dataset.vista === nombre));
     document.body.classList.toggle('estudiando', nombre === 'estudio');
@@ -1093,8 +1102,22 @@
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
   // Service worker: guarda la app en el teléfono para que ande sin internet
+  // Cuando baja una versión nueva, la app se recarga sola, pero solo estando en
+  // Inicio y sin nada abierto: así nunca te corta una tanda ni algo que estés escribiendo.
+  // (Tu progreso se guarda en cada respuesta, así que recargar no pierde nada.)
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    const yaHabiaVersion = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!yaHabiaVersion) return; // primera vez que se instala: ya está todo al día
+      hayVersionNueva = true;
+      recargarSiSePuede();
+    });
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    // El iPhone a veces "despierta" la app sin volver a abrirla: ahí también busco versión nueva
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {});
+    });
   }
 
   pintarInicio();

@@ -190,6 +190,21 @@ vb16 | achar | opinar / creer / encontrar | eu acho que sim = creo que sí | O q
 ## Números y horarios
 nu10 | A que horas? | ¿A qué hora? | siempre "horas", en plural | A que horas sai o barco? | ¿A qué hora sale el barco?
 
+## Verbos
+vb17 | jantei | cené | pasado de jantar; almorcé = almocei | Ontem eu jantei peixe. | Ayer cené pescado.
+vb18 | falei / surfei / almocei | hablé / surfeé / almorcé | pasado con eu: los verbos en -ar terminan en -ei | Ontem eu surfei e depois almocei na praia. | Ayer surfeé y después almorcé en la playa.
+vb19 | treinar | entrenar | eu treino / eu treinei | Hoje eu fui treinar. | Hoy fui a entrenar.
+
+## Playa y actividades
+pl15 | dar um mergulho | darse un chapuzón | para el buceo con tanque: fazer mergulho | Vou dar um mergulho antes do almoço. | Me voy a dar un chapuzón antes del almuerzo.
+
+## Gramática
+gr20 | estar com vontade de | tener ganas de | vontade = ganas; à vontade = a gusto | Estou com vontade de comer tapioca. | Tengo ganas de comer tapioca.
+
+## Social
+so22 | kkkk | jajaja | así se ríe por escrito en Brasil | Kkkk, que engraçado! | ¡Jajaja, qué gracioso!
+so23 | Nunca é tarde! | ¡Nunca es tarde! | é lleva tilde | Nunca é tarde pra aprender. | Nunca es tarde para aprender.
+
 ## Comer y pagar
 cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | | Quanto fica tudo junto? | ¿Cuánto es todo junto?
 cp2 | Aceita Pix? / Qual é a chave Pix? | ¿Aceptás Pix? / ¿Cuál es la clave Pix? | Pix = transferencia al instante, la usa todo Brasil | Aceita Pix ou só dinheiro? | ¿Aceptás Pix o solo efectivo?

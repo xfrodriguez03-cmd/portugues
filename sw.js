@@ -4,12 +4,12 @@
  *
  * Estrategia: muestra siempre lo guardado (rápido y sin internet) y, si hay
  * conexión, baja la versión nueva por atrás. Si cambiás algo y lo publicás,
- * la versión nueva aparece la SEGUNDA vez que abrís la app.
+ * la app se recarga sola al volver a Inicio (ver app.js).
  * Si cambiás la lista de ARCHIVOS, subí el número de VERSION.
  */
 importScripts('audio/indice.js'); // trae self.AUDIOS: la lista de audios grabados
 
-const VERSION = 'v17';
+const VERSION = 'v18';
 const CACHE = 'tarjetas-portugues-' + VERSION;
 const ARCHIVOS = [
   './',
