@@ -205,6 +205,31 @@ gr20 | estar com vontade de | tener ganas de | vontade = ganas; à vontade = a g
 so22 | kkkk | jajaja | así se ríe por escrito en Brasil | Kkkk, que engraçado! | ¡Jajaja, qué gracioso!
 so23 | Nunca é tarde! | ¡Nunca es tarde! | é lleva tilde | Nunca é tarde pra aprender. | Nunca es tarde para aprender.
 
+## Falsos amigos
+fa10 | cachorro | perro | de cualquier edad; cría = filhote | O cachorro da pousada é muito simpático. | El perro de la posada es muy simpático.
+fa11 | carteira | billetera | cartera de mujer = bolsa | Perdi a minha carteira na praia. | Perdí mi billetera en la playa.
+fa12 | chulo | vulgar, grosero | en español "chulo" es lindo o copado | Não fala palavra chula! | ¡No digas malas palabras!
+fa13 | estranho | raro / desconocido | estranhar = no acostumbrarse; extrañar a alguien = sentir saudade | Que barulho estranho! | ¡Qué ruido raro!
+fa14 | padre | cura | papá = pai | O padre celebrou a missa de Natal. | El cura dio la misa de Navidad.
+fa15 | pelo | vello / pelo de animal | el pelo de la cabeza = cabelo | O cachorro solta muito pelo. | El perro suelta mucho pelo.
+fa16 | Que saco! | ¡Qué embole! | saco = bolsa | Choveu de novo, que saco! | Llovió otra vez, ¡qué embole!
+fa17 | quitar | saldar una deuda | sacar algo = tirar | Vou quitar a conta do hostel. | Voy a saldar la cuenta del hostel.
+
+## Social
+so24 | O que você faz da vida? | ¿A qué te dedicás? | respuesta: trabalho com... | E você, o que faz da vida? | ¿Y vos, a qué te dedicás?
+so25 | Onde você mora? | ¿Dónde vivís? | onde = dónde; onda = ola | Eu moro em Buenos Aires. E você, onde mora? | Vivo en Buenos Aires. ¿Y vos, dónde vivís?
+so26 | engraçado | gracioso, divertido | femenino: engraçada | Você é muito engraçada! | ¡Sos muy graciosa!
+
+## Moverse
+mv9 | praça | plaza | con Ç | Eu treino calistenia na praça. | Entreno calistenia en la plaza.
+
+## Nordeste
+ne10 | macaxeira | mandioca | así se dice en el Nordeste | Quero carne de sol com macaxeira. | Quiero carne de sol con mandioca.
+
+## Verbos
+vb20 | trago / sei / saio | traigo / sé / salgo | irregulares de trazer, saber y sair | Eu sei onde fica a praia. | Sé dónde queda la playa.
+vb21 | venho / ouço / leio | vengo / oigo / leo | irregulares de vir, ouvir y ler | Eu venho aqui todo dia. | Vengo acá todos los días.
+
 ## Comer y pagar
 cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | | Quanto fica tudo junto? | ¿Cuánto es todo junto?
 cp2 | Aceita Pix? / Qual é a chave Pix? | ¿Aceptás Pix? / ¿Cuál es la clave Pix? | Pix = transferencia al instante, la usa todo Brasil | Aceita Pix ou só dinheiro? | ¿Aceptás Pix o solo efectivo?
