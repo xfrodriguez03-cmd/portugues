@@ -229,6 +229,21 @@ ne10 | macaxeira | mandioca | así se dice en el Nordeste | Quero carne de sol c
 ## Verbos
 vb20 | trago / sei / saio | traigo / sé / salgo | irregulares de trazer, saber y sair | Eu sei onde fica a praia. | Sé dónde queda la playa.
 vb21 | venho / ouço / leio | vengo / oigo / leo | irregulares de vir, ouvir y ler | Eu venho aqui todo dia. | Vengo acá todos los días.
+vb22 | recusar | rechazar, decir que no | a recusa = el rechazo | Ele recusou o convite. | Rechazó la invitación.
+vb23 | envolver | implicar, involucrar | antes de "v" va "n": en-volver | Isso envolve muito trabalho. | Eso implica mucho trabajo.
+
+## Gramática
+gr21 | já tinha saído | ya había salido | "había" + participio = tinha + participio | Quando cheguei, o ônibus já tinha saído. | Cuando llegué, el colectivo ya había salido.
+gr22 | Fez? — Fiz, sim! | ¿Lo hiciste? — ¡Sí, lo hice! | se contesta repitiendo el verbo de la pregunta | Você treinou hoje? — Treinei, sim! | ¿Entrenaste hoy? — ¡Sí, entrené!
+
+## Social
+so27 | mesmo assim | igual, de todas formas | "igual" en portugués es "idéntico" | Tô cansado, mas mesmo assim vou estudar. | Estoy cansado, pero igual voy a estudiar.
+so28 | folga | día libre, franco | estar de folga = tener el día libre | Amanhã eu tô de folga. | Mañana tengo franco.
+so29 | Vou ver e te aviso | Lo veo y te aviso | en Brasil suele significar "no" | Vou ver e te aviso, tá? | Lo veo y te aviso, ¿sí?
+so30 | Cê topa? / Topo! | ¿Te prendés? / ¡Me prendo! | un "sí" con ganas | Vamos pro barzinho, cê topa? | Vamos al barcito, ¿te prendés?
+so31 | Fechou! | ¡Listo, cerrado! | para confirmar un plan | Amanhã às oito? Fechou! | ¿Mañana a las ocho? ¡Listo!
+so32 | quem sabe | tal vez | muchas veces es un "no" amable | Quem sabe amanhã a gente vai. | Tal vez mañana vamos.
+so33 | Vamos marcar! | ¡Arreglemos un día! | ponele día y hora si querés que pase | Vamos marcar um café! | ¡Arreglemos para tomar un café!
 
 ## Comer y pagar
 cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | | Quanto fica tudo junto? | ¿Cuánto es todo junto?
