@@ -39,6 +39,7 @@ self.CATALOGO_SEPARADAS = {
   nu6: ['nu6a', 'nu6b', 'nu6c'],
   nu7: ['nu7a', 'nu7b', 'nu7c'],
   fi1: ['fi1a', 'fi1b'],
+  so30: ['so30a', 'so30b'],
 };
 self.CATALOGO = `
 ## Falsos amigos
@@ -277,7 +278,8 @@ gr22 | Fez? — Fiz, sim! | ¿Lo hiciste? — ¡Sí, lo hice! | se contesta repi
 so27 | mesmo assim | igual, de todas formas | "igual" en portugués es "idéntico" | Tô cansado, mas mesmo assim vou estudar. | Estoy cansado, pero igual voy a estudiar.
 so28 | folga | día libre, franco | estar de folga = tener el día libre | Amanhã eu tô de folga. | Mañana tengo franco.
 so29 | Vou ver e te aviso | Lo veo y te aviso | en Brasil suele significar "no" | Vou ver e te aviso, tá? | Lo veo y te aviso, ¿sí?
-so30 | Cê topa? / Topo! | ¿Te prendés? / ¡Me prendo! | un "sí" con ganas (verbo topar) | Vamos pro barzinho, cê topa? // Topo! Que horas? | Vamos al barcito, ¿te prendés? // ¡Me prendo! ¿A qué hora?
+so30a | Cê topa? | ¿Te prendés? | cê = você; topar = prenderse a un plan | Vamos pro barzinho, cê topa? | Vamos al barcito, ¿te prendés?
+so30b | Topo! | ¡Me prendo! | un "sí" con ganas (eu topo) | Topo! Que horas? | ¡Me prendo! ¿A qué hora?
 so31 | Fechou! | ¡Listo, cerrado! | para confirmar un plan | Amanhã às oito? Fechou! | ¿Mañana a las ocho? ¡Listo!
 so32 | quem sabe | tal vez | muchas veces es un "no" amable | Quem sabe amanhã a gente vai. | Tal vez mañana vamos.
 so33 | Vamos marcar! | ¡Arreglemos un día! | ponele día y hora si querés que pase | Vamos marcar um café! | ¡Arreglemos para tomar un café!
