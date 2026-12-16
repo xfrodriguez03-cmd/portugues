@@ -244,6 +244,16 @@ so30 | Cê topa? / Topo! | ¿Te prendés? / ¡Me prendo! | un "sí" con ganas | 
 so31 | Fechou! | ¡Listo, cerrado! | para confirmar un plan | Amanhã às oito? Fechou! | ¿Mañana a las ocho? ¡Listo!
 so32 | quem sabe | tal vez | muchas veces es un "no" amable | Quem sabe amanhã a gente vai. | Tal vez mañana vamos.
 so33 | Vamos marcar! | ¡Arreglemos un día! | ponele día y hora si querés que pase | Vamos marcar um café! | ¡Arreglemos para tomar un café!
+so34 | Dá pra...? | ¿Se puede...? | sirve para preguntar casi cualquier cosa | Dá pra pagar com Pix? | ¿Se puede pagar con Pix?
+so35 | dar certo | salir bien | dar errado = salir mal | Não esquenta, vai dar tudo certo! | No te hagas problema, ¡va a salir todo bien!
+so36 | dar um jeito | arreglárselas, encontrar la forma | a gente dá um jeito = ya vemos cómo | Não tem quarto? A gente dá um jeito. | ¿No hay habitación? Ya vemos cómo hacemos.
+so37 | cara | tipo, chabón; también "che" al hablarle a alguien | muy informal | Cara, que praia linda! | ¡Che, qué playa linda!
+so38 | Meu celular não pega aqui | No tengo señal acá | pegar = agarrar señal | Meu celular não pega aqui na praia. | Mi celular no agarra señal acá en la playa.
+so39 | custar os olhos da cara | salir un ojo de la cara | algo muy caro | Esse passeio custa os olhos da cara! | ¡Esa excursión sale un ojo de la cara!
+so40 | encher a cara | ponerse en pedo | informal | Ele encheu a cara no réveillon. | Se puso en pedo en Año Nuevo.
+so41 | ficar sem jeito | darte vergüenza, quedar incómodo | sem jeito = incómodo | Fiquei sem jeito de pedir ajuda. | Me dio vergüenza pedir ayuda.
+so42 | cara de pau | caradura | para alguien que no tiene vergüenza | Ele furou a fila, que cara de pau! | Se coló en la fila, ¡qué caradura!
+so43 | Como você tem passado? | ¿Cómo andás? | para alguien que hace tiempo no ves | Oi, Carol! Como você tem passado? | ¡Hola, Carol! ¿Cómo andás?
 
 ## Comer y pagar
 cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | | Quanto fica tudo junto? | ¿Cuánto es todo junto?
