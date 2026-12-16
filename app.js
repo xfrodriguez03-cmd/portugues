@@ -19,13 +19,15 @@
   const CATALOGO = SRS.parsearCatalogo(self.CATALOGO || '');
   const VERSION_CATALOGO = self.CATALOGO_VERSION || 0;
   const QUITADAS = self.CATALOGO_QUITADAS || [];
+  const SEPARADAS = self.CATALOGO_SEPARADAS || {};
+  const ANTERIORES = self.CATALOGO_ANTERIORES || [];
 
   function tarjetasSemilla() {
     return CATALOGO.map(c => Object.assign({}, c, { mod: VERSION_CATALOGO }));
   }
 
   // Pone los datos al día con el catálogo (agrega, ordena, une repetidas) sin perder progreso.
-  const ponerAlDia = e => SRS.aplicarCatalogo(e, CATALOGO, VERSION_CATALOGO, QUITADAS);
+  const ponerAlDia = e => SRS.aplicarCatalogo(e, CATALOGO, VERSION_CATALOGO, QUITADAS, SEPARADAS, ANTERIORES);
 
   function normalizar(d) {
     return ponerAlDia({
@@ -550,17 +552,39 @@
     contenedor.append(frase.slice(ultimo));
   }
 
+  // Una tarjeta puede traer varios ejemplos separados por " // " (por ejemplo, uno
+  // por cada forma de una conjugación). Cada uno tiene su traducción y su audio.
+  const partirEjemplos = t => String(t || '').split(/\s*\/\/\s*/).map(s => s.trim()).filter(Boolean);
+  function ejemplosDe(card) {
+    const es = partirEjemplos(card.exEs);
+    return partirEjemplos(card.ex).map((pt, i) => ({ pt, es: es[i] || '' }));
+  }
+  function pintarEjemplos(lista, card) {
+    lista.replaceChildren();
+    for (const ej of ejemplosDe(card)) {
+      const item = el('div', 'item-ejemplo');
+      const fila = el('div', 'ejemplo-fila');
+      const frase = el('p', 'ej-ex');
+      frase.lang = 'pt-BR';
+      resaltar(frase, ej.pt, card.pt);
+      const boton = el('button', 'btn-audio', '🔊');
+      boton.type = 'button';
+      boton.setAttribute('aria-label', 'Escuchar: ' + ej.pt);
+      boton.addEventListener('click', () => hablar(ej.pt));
+      fila.append(frase, boton);
+      item.append(fila);
+      if (ej.es) item.append(el('p', 'exp-exes', ej.es));
+      lista.append(item);
+    }
+  }
+
   // ----- Ejemplo debajo de la respuesta (siempre, la sepas o no) -----
   function mostrarEjemplo(card) {
     const caja = $('#ejemplo');
     caja.hidden = !card.ex;
     if (!card.ex) return;
-    resaltar($('#ej-ex'), card.ex, card.pt);
-    $('#ej-exes').textContent = card.exEs || '';
+    pintarEjemplos($('#ej-lista'), card);
   }
-  $('#ej-audio').addEventListener('click', () => {
-    if (sesion && sesion.cola.length && sesion.cola[0].card.ex) hablar(sesion.cola[0].card.ex);
-  });
 
   let explicando = null;
   function mostrarExplicacion(card) {
@@ -577,16 +601,15 @@
     $('#exp-ejemplo').hidden = !hayEjemplo;
     $('#exp-sin').hidden = hayEjemplo;
     if (hayEjemplo) {
-      resaltar($('#exp-ex'), card.ex, card.pt);
-      $('#exp-exes').textContent = card.exEs || '';
+      pintarEjemplos($('#exp-lista'), card);
+      $('#exp-etiqueta-ej').textContent = ejemplosDe(card).length > 1 ? 'Ejemplos' : 'Ejemplo';
     }
     $('#explicacion').hidden = false;
     window.scrollTo(0, 0);
-    if (aj().audio) hablar(hayEjemplo ? card.ex : card.pt);
+    if (aj().audio) hablar(hayEjemplo ? ejemplosDe(card)[0].pt : card.pt);
   }
   $('#btn-entendido').addEventListener('click', () => mostrarActual());
   $('#exp-audio-pt').addEventListener('click', () => explicando && hablar(explicando.pt));
-  $('#exp-audio-ex').addEventListener('click', () => explicando && hablar(explicando.ex));
 
   function terminar() {
     $('#ejemplo').hidden = true;

@@ -185,8 +185,8 @@ console.log('Catálogo de mazos');
 global.self = global.self || {};
 require('./catalogo.js');
 const CAT = S.parsearCatalogo(self.CATALOGO);
-const VER = self.CATALOGO_VERSION, QUIT = self.CATALOGO_QUITADAS;
-const aplicar = d => S.aplicarCatalogo(JSON.parse(JSON.stringify(d)), CAT, VER, QUIT);
+const VER = self.CATALOGO_VERSION, QUIT = self.CATALOGO_QUITADAS, SEP = self.CATALOGO_SEPARADAS || {}, ANT = self.CATALOGO_ANTERIORES || [];
+const aplicar = d => S.aplicarCatalogo(JSON.parse(JSON.stringify(d)), CAT, VER, QUIT, SEP, ANT);
 prueba('todas las tarjetas tienen id único, mazo y ejemplo con traducción', () => {
   assert.ok(CAT.length >= 100, 'tarjetas: ' + CAT.length);
   assert.strictEqual(new Set(CAT.map(c => c.id)).size, CAT.length);
@@ -212,6 +212,53 @@ prueba('datos viejos: conserva el progreso y agrega lo nuevo', () => {
   assert.strictEqual(e.cards.length, CAT.length);
   assert.ok(e.cards.find(c => c.id === 's1').ex);
   assert.strictEqual(e.progress['s1:pt-es'].due, '2026-11-30');
+});
+prueba('tarjeta separada: las nuevas heredan el progreso de la vieja, sin tocar días ni log', () => {
+  const sep = { x1: ['x1a', 'x1b'] };
+  const cat = [{ id: 'x1a', pt: 'trago', es: 'traigo', deck: 'Verbos', created: 0 }, { id: 'x1b', pt: 'sei', es: 'sé', deck: 'Verbos', created: 1 }];
+  const pv = { state: 'review', due: '2026-12-20', interval: 6, ease: 2.3, reps: 3, lapses: 2, ts: 7 };
+  const datos = { cards: [{ id: 'x1', pt: 'trago / sei', es: 'traigo / sé', deck: 'Verbos', created: 0, mod: 1 }],
+    progress: { 'x1:pt-es': pv, 'x1b:pt-es': { state: 'learning', due: '2026-12-16', interval: 0, ts: 9 } },
+    days: ['2026-12-14', '2026-12-15'], log: { '2026-12-15': { nuevas: 15, repasos: 23 } } };
+  const e = S.aplicarCatalogo(JSON.parse(JSON.stringify(datos)), cat, 100, [], sep);
+  assert.deepStrictEqual(e.cards.map(c => c.id), ['x1a', 'x1b']);
+  assert.deepStrictEqual(e.progress['x1a:pt-es'], pv);           // hereda intervalo, fecha y olvidos
+  assert.strictEqual(e.progress['x1b:pt-es'].due, '2026-12-16');  // la que ya tenía progreso propio, lo conserva
+  assert.ok(!e.progress['x1:pt-es'] && !e.progress['x1a:es-pt']);
+  assert.ok(e.borradas.x1);
+  assert.deepStrictEqual(e.days, datos.days); assert.deepStrictEqual(e.log, datos.log);
+  // aplicarlo otra vez (u otro aparato) no cambia nada
+  const otra = S.aplicarCatalogo(JSON.parse(JSON.stringify(e)), cat, 100, [], sep);
+  assert.deepStrictEqual(otra.progress, e.progress);
+  // y al sincronizar con un aparato que todavía tiene la vieja, la vieja no vuelve
+  const c = S.combinarDatos(e, datos);
+  assert.ok(!c.cards.some(x => x.id === 'x1'));
+  // y al ponerlo al día otra vez, el progreso viejo que volvió con la sincronización se va, sin tocar el de las nuevas
+  const d = S.aplicarCatalogo(c, cat, 100, [], sep);
+  assert.ok(!d.progress['x1:pt-es']);
+  assert.deepStrictEqual(d.progress['x1a:pt-es'], pv);
+});
+prueba('versión nueva del catálogo: cambia el ejemplo de las que no editaste y respeta las editadas', () => {
+  const cat = [{ id: 'y1', pt: 'sou / é', es: 'ser', note: '', ex: 'Eu sou. // Você é.', exEs: 'Soy. // Sos.', deck: 'Verbos', created: 0 },
+               { id: 'y2', pt: 'vou', es: 'voy', note: '', ex: 'Vou já.', exEs: 'Ya voy.', deck: 'Verbos', created: 1 }];
+  const datos = { cards: [{ id: 'y1', pt: 'sou / é', es: 'ser', ex: 'Eu sou.', exEs: 'Soy.', deck: 'Verbos', created: 0, mod: 50 },
+                          { id: 'y2', pt: 'vou', es: 'voy (mío)', ex: 'Mi ejemplo', exEs: 'mío', deck: 'Verbos', created: 1, mod: 80 }], progress: {} };
+  const e = S.aplicarCatalogo(JSON.parse(JSON.stringify(datos)), cat, 100, [], {}, [50]);
+  assert.strictEqual(e.cards[0].ex, 'Eu sou. // Você é.');
+  assert.strictEqual(e.cards[0].mod, 100);
+  assert.strictEqual(e.cards[1].es, 'voy (mío)');
+  assert.strictEqual(e.cards[1].ex, 'Mi ejemplo');
+});
+prueba('catálogo: las separadas ya no están y sus partes sí', () => {
+  const ids = new Set(CAT.map(c => c.id));
+  for (const [vieja, nuevas] of Object.entries(SEP)) {
+    assert.ok(!ids.has(vieja), vieja + ' sigue en el catálogo');
+    nuevas.forEach(n => assert.ok(ids.has(n), n + ' falta en el catálogo'));
+  }
+});
+prueba('ejemplos múltiples: misma cantidad de oraciones que de traducciones', () => {
+  const mal = CAT.filter(c => c.ex.split('//').length !== c.exEs.split('//').length).map(c => c.id);
+  assert.deepStrictEqual(mal, []);
 });
 prueba('tus tarjetas repetidas se unen y su progreso pasa a la del catálogo', () => {
   const datos = { cards: [{ id: 'cx1', pt: 'avô', es: 'abuelo', deck: 'Pronunciación', created: 9e12, mod: 9e11 }, { id: 'cx2', pt: 'avó', es: 'abuela', deck: 'Pronunciación', created: 9e12, mod: 9e11 }],

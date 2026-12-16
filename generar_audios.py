@@ -81,15 +81,24 @@ def palabras():
                 pares.append((partes[0], partes[3] if len(partes) > 3 else ""))
     vistas = {}
     for palabra, ejemplo in pares:
-        for t in (palabra, ejemplo):
+        # una tarjeta puede traer varios ejemplos separados por " // ": un audio por cada uno
+        for t in [palabra] + [e.strip() for e in ejemplo.split("//")]:
             if t:
                 vistas.setdefault(nombre_archivo(t), t)
     return vistas
 
 
+# Palabras que la voz lee mal: se le pasa una escritura que suena bien
+# (solo para grabar; en la tarjeta queda la escritura correcta)
+PRONUNCIACION = {r"\bÔxe\b": "Ôche", r"\bôxe\b": "ôche"}
+
+
 def para_leer(texto):
     """'mão / mal' se lee 'mão, mal'; 'Onde fica...?' se lee sin los puntos suspensivos."""
-    return texto.replace(" / ", ", ").replace("...", "")
+    texto = texto.replace(" / ", ", ").replace("...", "")
+    for patron, sonido in PRONUNCIACION.items():
+        texto = re.sub(patron, sonido, texto)
+    return texto
 
 
 # ---------- Azure ----------

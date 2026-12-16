@@ -122,10 +122,8 @@
           <p id="exp-nota" class="nota"></p>
         </div>
         <div id="exp-ejemplo" class="panel exp-panel">
-          <p class="etiqueta">Ejemplo</p>
-          <p id="exp-ex" class="exp-ex" lang="pt-BR"></p>
-          <p id="exp-exes" class="exp-exes"></p>
-          <button id="exp-audio-ex" class="btn btn-secundario btn-ancho" type="button">🔊 Escuchar la oración</button>
+          <p id="exp-etiqueta-ej" class="etiqueta">Ejemplo</p>
+          <div id="exp-lista" class="lista-ejemplos grande"></div>
         </div>
         <p id="exp-sin" class="detalle chico centrado">Esta tarjeta todavía no tiene ejemplo. Podés agregárselo en Tarjetas, tocando la tarjeta.</p>
         <button id="btn-entendido" class="btn btn-primario btn-grande btn-ancho" type="button">Entendido, seguir</button>
@@ -133,11 +131,7 @@
 
       <!-- Ejemplo: aparece siempre al ver la respuesta, la sepas o no -->
       <div id="ejemplo" class="panel ejemplo" hidden>
-        <div class="ejemplo-fila">
-          <p id="ej-ex" class="ej-ex" lang="pt-BR"></p>
-          <button id="ej-audio" class="btn-audio" type="button" aria-label="Escuchar la oración">🔊</button>
-        </div>
-        <p id="ej-exes" class="exp-exes"></p>
+        <div id="ej-lista" class="lista-ejemplos"></div>
       </div>
 
       <!-- Calificación -->

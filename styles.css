@@ -200,6 +200,13 @@ body.sin-voz .btn-audio { display: none; }
 .ej-ex mark { background: rgba(250, 204, 21, .22); color: var(--amarillo); border-radius: 6px; padding: 0 4px; }
 .ejemplo .btn-audio { flex: none; width: 44px; height: 44px; font-size: 19px; }
 .ejemplo .exp-exes { margin: 0; }
+/* Uno o varios ejemplos, cada uno con su audio */
+.lista-ejemplos { display: flex; flex-direction: column; gap: 10px; }
+.item-ejemplo { display: flex; flex-direction: column; gap: 4px; }
+.item-ejemplo + .item-ejemplo { border-top: 1px solid rgba(255, 255, 255, .08); padding-top: 10px; }
+.lista-ejemplos .btn-audio { flex: none; width: 44px; height: 44px; font-size: 19px; }
+.lista-ejemplos .exp-exes { margin: 0; }
+.lista-ejemplos.grande .ej-ex { font-size: 21px; }
 .exp-es { margin: 0; font-size: 20px; color: #bbf7d0; font-weight: 600; }
 .exp-ex { margin: 0; font-size: 21px; line-height: 1.45; font-weight: 600; }
 .exp-ex mark { background: rgba(250, 204, 21, .22); color: var(--amarillo); border-radius: 6px; padding: 0 4px; }

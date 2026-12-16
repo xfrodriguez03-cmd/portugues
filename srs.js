@@ -347,10 +347,15 @@
   //    (si editaste una antes de esta versión, respeta tu texto y solo la ordena),
   //  - saca las que el catálogo da de baja (si no las editaste después),
   //  - une tus tarjetas propias que repiten una del catálogo (misma palabra en
-  //    portugués): el progreso pasa a la del catálogo.
+  //    portugués): el progreso pasa a la del catálogo,
+  //  - separadas ({ idViejo: [idNuevo, ...] }): una tarjeta que se partió en varias;
+  //    cada nueva hereda el progreso de la vieja (intervalo, próxima fecha, olvidos)
+  //    y la vieja sale del catálogo,
+  //  - anteriores: las versiones viejas del catálogo. Una tarjeta cuyo mod es una de
+  //    ellas no la editaste vos, así que recibe el texto y los ejemplos nuevos.
   // Usa una marca fija (version) como fecha de edición: así da lo mismo en qué
   // aparato o en qué orden se aplique, y una edición tuya posterior siempre gana.
-  function aplicarCatalogo(e, catalogo, version, quitadas) {
+  function aplicarCatalogo(e, catalogo, version, quitadas, separadas, anteriores) {
     // Respeta las tildes: en portugués "avô" (abuelo) y "avó" (abuela) son palabras distintas
     const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     e.borradas = e.borradas || {};
@@ -363,11 +368,24 @@
       e.borradas[c.id] = Math.max(e.borradas[c.id] || 0, cuando);
     };
 
-    // 1) Las que salen del catálogo
-    for (const id of quitadas || []) {
+    // 0) Las que se separaron: cada tarjeta nueva hereda el progreso de la vieja
+    //    (solo si todavía no tiene progreso propio)
+    for (const [vieja, nuevas] of Object.entries(separadas || {})) {
+      for (const d of DIRS) {
+        const p = e.progress[clave(vieja, d)];
+        if (!p) continue;
+        for (const id of nuevas) if (!e.progress[clave(id, d)]) e.progress[clave(id, d)] = Object.assign({}, p);
+      }
+    }
+
+    // 1) Las que salen del catálogo (las separadas también)
+    for (const id of (quitadas || []).concat(Object.keys(separadas || {}))) {
       const c = e.cards.find(x => x.id === id);
       if (c && (c.mod || 0) <= version) {
         sacar(c, version);
+        DIRS.forEach(d => delete e.progress[clave(id, d)]);
+      } else if (!c) {
+        // ya no está (otro aparato pudo traer su progreso viejo al sincronizar)
         DIRS.forEach(d => delete e.progress[clave(id, d)]);
       }
     }
@@ -396,7 +414,8 @@
         continue;
       }
       if ((c.mod || 0) >= version) continue; // ya está al día, o la editaste después
-      if (!c.mod) Object.assign(c, { pt: k.pt, es: k.es, note: k.note, ex: k.ex, exEs: k.exEs });
+      const sinEditar = !c.mod || (anteriores || []).includes(c.mod);
+      if (sinEditar) Object.assign(c, { pt: k.pt, es: k.es, note: k.note, ex: k.ex, exEs: k.exEs });
       else Object.assign(c, { ex: c.ex || k.ex, exEs: c.exEs || k.exEs });
       Object.assign(c, { deck: k.deck, created: k.created, mod: version });
     }

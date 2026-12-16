@@ -6,11 +6,40 @@
  * El orden de las líneas es el orden en que aparecen como nuevas: sigue el plan de la guía
  * "Portugués en 4 semanas" (semana 1: oído, pronunciación, gramática; después, el viaje).
  *
+ * Una tarjeta = un solo dato. Excepciones (sinónimos, pares de contraste, conjugaciones):
+ * quedan juntas, con un ejemplo por elemento separado por " // " (y lo mismo en la traducción);
+ * cada ejemplo tiene su propio audio.
+ *
  * Los id NO se cambian nunca (el progreso de cada tarjeta está guardado con su id).
- * Si cambiás algo acá: subí CATALOGO_VERSION y corré generar_audios.py.
+ * Si cambiás el texto de una tarjeta que ya existe: pasá la versión actual a
+ * CATALOGO_ANTERIORES, poné la fecha de hoy en CATALOGO_VERSION y corré generar_audios.py.
+ * (Para agregar tarjetas nuevas alcanza con agregarlas y grabar los audios.)
+ * Para partir una tarjeta en varias: anotala en CATALOGO_SEPARADAS (vieja: [nuevas]);
+ * las nuevas heredan el progreso de la vieja.
  */
-self.CATALOGO_VERSION = 1764198000000; // 26/11/2026 20:00 (Argentina)
+self.CATALOGO_VERSION = 1797379200000; // 15/12/2026 21:00 (Argentina)
+self.CATALOGO_ANTERIORES = [1764198000000];
 self.CATALOGO_QUITADAS = ['s17', 's25']; // "puxar / empurrar" (ahora son dos tarjetas) y "roxo"
+self.CATALOGO_SEPARADAS = {
+  gr3: ['gr3a', 'gr3b'],
+  vb18: ['vb18a', 'vb18b', 'vb18c'],
+  vb20: ['vb20a', 'vb20b', 'vb20c'],
+  vb21: ['vb21a', 'vb21b', 'vb21c'],
+  sv3: ['sv3a', 'sv3b'],
+  cp2: ['cp2a', 'cp2b'],
+  cp4: ['cp4a', 'cp4b'],
+  cp10: ['cp10a', 'cp10b'],
+  mv5: ['mv5a', 'mv5b'],
+  mv7: ['mv7a', 'mv7b'],
+  pl3: ['pl3a', 'pl3b'],
+  pl5: ['pl5a', 'pl5b'],
+  pl9: ['pl9a', 'pl9b'],
+  so1: ['so1a', 'so1b'],
+  so5: ['so5a', 'so5b'],
+  nu6: ['nu6a', 'nu6b', 'nu6c'],
+  nu7: ['nu7a', 'nu7b', 'nu7c'],
+  fi1: ['fi1a', 'fi1b'],
+};
 self.CATALOGO = `
 ## Falsos amigos
 s1 | esquisito | raro | exquisito = delicioso | Que cheiro esquisito! Acho que o leite estragou. | ¡Qué olor raro! Creo que la leche se echó a perder.
@@ -61,32 +90,34 @@ pr11 | oito | ocho | ô cerrada; "oitu" | O ônibus sai às oito. | El colectivo
 pr12 | ontem | ayer | "on" nasal | Ontem eu fui à praia. | Ayer fui a la playa.
 pr13 | ônibus | colectivo | "on" nasal | Qual ônibus vai pra Pipa? | ¿Qué colectivo va a Pipa?
 pr14 | pão | pan | ão nasal: "paun", con el aire por la nariz | Tem pão de queijo? | ¿Hay chipá?
-pr15 | mão / mal | mano / mal | mão es nasal: "maun"; mal termina en U: "mau" | Lava a mão antes de comer. | Lavate la mano antes de comer.
+pr15 | mão / mal | mano / mal | mão es nasal: "maun"; mal termina en U: "mau" | Lava a mão antes de comer. // Dormi mal essa noite. | Lavate la mano antes de comer. // Dormí mal anoche.
 pr16 | Rio | Río | la R inicial suena como una J suave: "Jiu" | Eu nunca fui ao Rio. | Nunca fui a Río.
-pr17 | dia / tia | día / tía | t y d antes de i suenan "ch" e "y": "chia", "yia" | Bom dia! A tia da pousada é muito legal. | ¡Buen día! La señora de la posada es muy copada.
+pr17 | dia / tia | día / tía | t y d antes de i suenan "ch" e "y": "chia", "yia" | Bom dia! Tudo bem? // A tia da pousada é muito legal. | ¡Buen día! ¿Todo bien? // La señora de la posada es muy copada.
 pr18 | Brasil | Brasil | la L final suena U: "Brasiu" | O Brasil é enorme. | Brasil es enorme.
 
 ## Gramática
 gr1 | Tem uma praia aqui perto? | ¿Hay una playa cerca? | tem = hay (al hablar no se usa há) | Tem wi-fi no quarto? | ¿Hay wifi en la habitación?
 gr2 | A gente vai | (nosotros) vamos | a gente = nosotros, con el verbo en 3.ª persona | A gente vai pra praia amanhã. | Mañana vamos a la playa.
-gr3 | na praia / do hostel | en la playa / del hostel | contracción obligatoria: em + a = na, de + o = do | Estou na praia, perto do hostel. | Estoy en la playa, cerca del hostel.
+gr3a | na praia | en la playa | em + a = na (contracción obligatoria) | A gente se encontra na praia às dez. | Nos encontramos en la playa a las diez.
+gr3b | do hostel | del hostel | de + o = do (contracción obligatoria) | Tô saindo do hostel agora. | Estoy saliendo del hostel ahora.
 gr4 | o meu quarto | mi habitación | el posesivo lleva artículo: o meu, a minha | A minha mala está no meu quarto. | Mi valija está en mi habitación.
 gr5 | Você quer? | ¿Querés? | você va con el verbo en 3.ª persona, como usted | Você quer uma cerveja? | ¿Querés una cerveza?
 gr6 | pra | para | al hablar: pra (para a), pro (para o) | Esse ônibus vai pra Ponta Negra? | ¿Este colectivo va a Ponta Negra?
 
 ## Verbos
-vb1 | sou / é / somos / são | ser: soy / sos / somos / son | eu sou, você é, a gente é, nós somos, eles são | Eu sou da Argentina. | Soy de Argentina.
-vb2 | estou / está / estamos / estão | estar: estoy / estás / estamos / están | al hablar se acorta: tô, tá | Tô no hostel. E você, tá onde? | Estoy en el hostel. ¿Y vos dónde estás?
-vb3 | tenho / tem / temos / têm | tener: tengo / tenés / tenemos / tienen | ter también sirve para hay: tem | Tenho uma reserva no nome de Franco. | Tengo una reserva a nombre de Franco.
-vb4 | vou / vai / vamos / vão | ir: voy / vas / vamos / van | vou + infinitivo = futuro: vou surfar | Vou pra Pipa amanhã. | Mañana voy a Pipa.
-vb5 | faço / faz / fazemos / fazem | hacer: hago / hacés / hacemos / hacen | faz calor = hace calor | Faz muito calor em Natal. | Hace mucho calor en Natal.
-vb6 | posso / pode / podemos / podem | poder: puedo / podés / podemos / pueden | "Pode?" = ¿se puede? / ¿podés? | Posso pagar com cartão? | ¿Puedo pagar con tarjeta?
-vb7 | quero / quer / queremos / querem | querer: quiero / querés / queremos / quieren | para pedir es más amable "queria" | Quero conhecer Genipabu. | Quiero conocer Genipabu.
+vb1 | sou / é / somos / são | ser: soy / sos / somos / son | eu sou, você é, a gente é, nós somos, eles são | Eu sou da Argentina. // Você é de Natal? // Nós somos amigos. // Eles são muito simpáticos. | Soy de Argentina. // ¿Sos de Natal? // Somos amigos. // Son muy simpáticos.
+vb2 | estou / está / estamos / estão | estar: estoy / estás / estamos / están | al hablar se acorta: tô, tá | Eu estou no hostel. // Você está cansado? // Estamos na praia. // Eles estão no bar. | Estoy en el hostel. // ¿Estás cansado? // Estamos en la playa. // Están en el bar.
+vb3 | tenho / tem / temos / têm | tener: tengo / tenés / tenemos / tienen | ter también sirve para hay: tem | Tenho uma reserva no nome de Franco. // Você tem troco? // Temos dois quartos livres. // Eles têm uma pousada em Pipa. | Tengo una reserva a nombre de Franco. // ¿Tenés cambio? // Tenemos dos habitaciones libres. // Tienen una posada en Pipa.
+vb4 | vou / vai / vamos / vão | ir: voy / vas / vamos / van | vou + infinitivo = futuro: vou surfar | Vou pra Pipa amanhã. // Você vai pra praia hoje? // Vamos surfar? // Eles vão de ônibus. | Mañana voy a Pipa. // ¿Vas a la playa hoy? // ¿Vamos a surfear? // Van en colectivo.
+vb5 | faço / faz / fazemos / fazem | hacer: hago / hacés / hacemos / hacen | faz calor = hace calor | Eu faço calistenia todo dia. // Faz muito calor em Natal. // Fazemos um churrasco no domingo. // Eles fazem o melhor açaí de Pipa. | Hago calistenia todos los días. // Hace mucho calor en Natal. // Hacemos un asado el domingo. // Hacen el mejor açaí de Pipa.
+vb6 | posso / pode / podemos / podem | poder: puedo / podés / podemos / pueden | "Pode?" = ¿se puede? / ¿podés? | Posso pagar com cartão? // Você pode me ajudar? // Podemos sentar aqui? // Eles podem vir amanhã. | ¿Puedo pagar con tarjeta? // ¿Me podés ayudar? // ¿Podemos sentarnos acá? // Pueden venir mañana.
+vb7 | quero / quer / queremos / querem | querer: quiero / querés / queremos / quieren | para pedir es más amable "queria" | Quero conhecer Genipabu. // Você quer uma água de coco? // Queremos uma mesa pra dois. // Eles querem ir pra praia. | Quiero conocer Genipabu. // ¿Querés un agua de coco? // Queremos una mesa para dos. // Quieren ir a la playa.
 
 ## Supervivencia
 sv1 | Oi! Tudo bem? | ¡Hola! ¿Todo bien? | se contesta: "Tudo, e você?" | Oi, gente! Tudo bem com vocês? | ¡Hola, gente! ¿Todo bien con ustedes?
-sv2 | Obrigado! / Valeu! | ¡Gracias! (formal / informal) | obrigada si sos mujer | Valeu pela dica! | ¡Gracias por el dato!
-sv3 | Desculpa. / Com licença. | Perdón. / Permiso. | com licença = para pasar o interrumpir | Com licença, posso passar? | Permiso, ¿puedo pasar?
+sv2 | Obrigado! / Valeu! | ¡Gracias! (formal / informal) | Valeu es informal, entre amigos; obrigada si sos mujer | Obrigado pela ajuda! // Valeu pela dica! | ¡Gracias por la ayuda! // ¡Gracias por el dato!
+sv3a | Desculpa. | Perdón. | para pedir perdón por algo que hiciste | Desculpa, cheguei atrasado. | Perdón, llegué tarde.
+sv3b | Com licença. | Permiso. | para pasar o interrumpir | Com licença, posso passar? | Permiso, ¿puedo pasar?
 sv4 | Não entendi. | No entendí. | | Desculpa, não entendi. Pode repetir? | Perdón, no entendí. ¿Podés repetir?
 sv5 | Pode falar mais devagar, por favor? | ¿Podés hablar más despacio, por favor? | devagar = despacio | Ainda tô aprendendo. Pode falar mais devagar? | Todavía estoy aprendiendo. ¿Podés hablar más despacio?
 sv6 | Beleza! | ¡Dale! / ¡Todo bien! | sirve para saludar y para decir "ok" | Beleza, te vejo às oito. | Dale, te veo a las ocho.
@@ -145,7 +176,7 @@ al9 | fraco | débil / flojo | lo contrario es forte | O sinal do wi-fi tá frac
 
 ## Gramática
 gr17 | tudo | todo (todas las cosas) | "todo" en portugués es "entero": o dia todo | Tudo bem, tudo ótimo, tudo legal! | ¡Todo bien, todo genial, todo piola!
-gr18 | de Natal / em Pipa / pra Pipa | de Natal / en Pipa / a Pipa | las ciudades van sin artículo; los países sí lo llevan: do Brasil | Eles são de Natal e moram em Pipa. | Son de Natal y viven en Pipa.
+gr18 | de Natal / em Pipa / pra Pipa | de Natal / en Pipa / a Pipa | las ciudades van sin artículo; los países sí lo llevan: do Brasil | Eles são de Natal. // Eles moram em Pipa. // Amanhã eu vou pra Pipa. | Son de Natal. // Viven en Pipa. // Mañana voy a Pipa.
 
 ## Playa y actividades
 pl12 | ficar de olho | vigilar / tener el ojo puesto | muy usado en la playa | Pode ficar de olho nas minhas coisas? | ¿Me mirás las cosas?
@@ -192,7 +223,9 @@ nu10 | A que horas? | ¿A qué hora? | siempre "horas", en plural | A que horas 
 
 ## Verbos
 vb17 | jantei | cené | pasado de jantar; almorcé = almocei | Ontem eu jantei peixe. | Ayer cené pescado.
-vb18 | falei / surfei / almocei | hablé / surfeé / almorcé | pasado con eu: los verbos en -ar terminan en -ei | Ontem eu surfei e depois almocei na praia. | Ayer surfeé y después almorcé en la playa.
+vb18a | falei | hablé | pasado con eu: los verbos en -ar terminan en -ei | Ontem eu falei com a minha mãe. | Ayer hablé con mi mamá.
+vb18b | surfei | surfeé | surfar → eu surfei | Hoje eu surfei pela primeira vez! | ¡Hoy surfeé por primera vez!
+vb18c | almocei | almorcé | almoçar → eu almocei (la ç pasa a c) | Almocei peixe na praia. | Almorcé pescado en la playa.
 vb19 | treinar | entrenar | eu treino / eu treinei | Hoje eu fui treinar. | Hoy fui a entrenar.
 
 ## Playa y actividades
@@ -227,8 +260,12 @@ mv9 | praça | plaza | con Ç | Eu treino calistenia na praça. | Entreno calist
 ne10 | macaxeira | mandioca | así se dice en el Nordeste | Quero carne de sol com macaxeira. | Quiero carne de sol con mandioca.
 
 ## Verbos
-vb20 | trago / sei / saio | traigo / sé / salgo | irregulares de trazer, saber y sair | Eu sei onde fica a praia. | Sé dónde queda la playa.
-vb21 | venho / ouço / leio | vengo / oigo / leo | irregulares de vir, ouvir y ler | Eu venho aqui todo dia. | Vengo acá todos los días.
+vb20a | trago | traigo | irregular de trazer: eu trago | Eu trago uma gelada pra você. | Te traigo una fría.
+vb20b | sei | sé | irregular de saber: eu sei | Eu sei onde fica a praia. | Sé dónde queda la playa.
+vb20c | saio | salgo | irregular de sair: eu saio | À noite eu saio pro barzinho. | A la noche salgo al barcito.
+vb21a | venho | vengo | irregular de vir: eu venho | Eu venho à praia todo dia. | Vengo a la playa todos los días.
+vb21b | ouço | oigo, escucho | irregular de ouvir: eu ouço | Daqui eu ouço o mar. | Desde acá escucho el mar.
+vb21c | leio | leo | irregular de ler: eu leio | Eu leio um livro na rede. | Leo un libro en la hamaca.
 vb22 | recusar | rechazar, decir que no | a recusa = el rechazo | Ele recusou o convite. | Rechazó la invitación.
 vb23 | envolver | implicar, involucrar | antes de "v" va "n": en-volver | Isso envolve muito trabalho. | Eso implica mucho trabajo.
 
@@ -240,7 +277,7 @@ gr22 | Fez? — Fiz, sim! | ¿Lo hiciste? — ¡Sí, lo hice! | se contesta repi
 so27 | mesmo assim | igual, de todas formas | "igual" en portugués es "idéntico" | Tô cansado, mas mesmo assim vou estudar. | Estoy cansado, pero igual voy a estudiar.
 so28 | folga | día libre, franco | estar de folga = tener el día libre | Amanhã eu tô de folga. | Mañana tengo franco.
 so29 | Vou ver e te aviso | Lo veo y te aviso | en Brasil suele significar "no" | Vou ver e te aviso, tá? | Lo veo y te aviso, ¿sí?
-so30 | Cê topa? / Topo! | ¿Te prendés? / ¡Me prendo! | un "sí" con ganas | Vamos pro barzinho, cê topa? | Vamos al barcito, ¿te prendés?
+so30 | Cê topa? / Topo! | ¿Te prendés? / ¡Me prendo! | un "sí" con ganas (verbo topar) | Vamos pro barzinho, cê topa? // Topo! Que horas? | Vamos al barcito, ¿te prendés? // ¡Me prendo! ¿A qué hora?
 so31 | Fechou! | ¡Listo, cerrado! | para confirmar un plan | Amanhã às oito? Fechou! | ¿Mañana a las ocho? ¡Listo!
 so32 | quem sabe | tal vez | muchas veces es un "no" amable | Quem sabe amanhã a gente vai. | Tal vez mañana vamos.
 so33 | Vamos marcar! | ¡Arreglemos un día! | ponele día y hora si querés que pase | Vamos marcar um café! | ¡Arreglemos para tomar un café!
@@ -256,16 +293,19 @@ so42 | cara de pau | caradura | para alguien que no tiene vergüenza | Ele furou
 so43 | Como você tem passado? | ¿Cómo andás? | para alguien que hace tiempo no ves | Oi, Carol! Como você tem passado? | ¡Hola, Carol! ¿Cómo andás?
 
 ## Comer y pagar
-cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | | Quanto fica tudo junto? | ¿Cuánto es todo junto?
-cp2 | Aceita Pix? / Qual é a chave Pix? | ¿Aceptás Pix? / ¿Cuál es la clave Pix? | Pix = transferencia al instante, la usa todo Brasil | Aceita Pix ou só dinheiro? | ¿Aceptás Pix o solo efectivo?
+cp1 | Quanto é? / Quanto fica? | ¿Cuánto es? | significan lo mismo | Quanto é a água de coco? // Quanto fica tudo junto? | ¿Cuánto es el agua de coco? // ¿Cuánto es todo junto?
+cp2a | Aceita Pix? | ¿Aceptás Pix? | Pix = transferencia al instante, la usa todo Brasil | Aceita Pix ou só dinheiro? | ¿Aceptás Pix o solo efectivo?
+cp2b | Qual é a chave Pix? | ¿Cuál es la clave Pix? | la chave puede ser un teléfono, un mail o un CPF | Beleza, qual é a chave Pix? | Dale, ¿cuál es la clave Pix?
 cp3 | Tem troco? | ¿Tenés cambio? | troco = el vuelto | Só tenho nota de cem, tem troco? | Solo tengo un billete de cien, ¿tenés cambio?
-cp4 | dinheiro / cartão | efectivo / tarjeta | dinheiro = plata, efectivo | Pode ser no cartão de crédito? | ¿Puede ser con tarjeta de crédito?
+cp4a | dinheiro | efectivo, plata | dinheiro = plata, efectivo | Só aceita dinheiro? | ¿Solo aceptan efectivo?
+cp4b | cartão | tarjeta | cartão de crédito / de débito | Pode ser no cartão de crédito? | ¿Puede ser con tarjeta de crédito?
 cp5 | O que você recomenda? | ¿Qué me recomendás? | | O que você recomenda de peixe? | ¿Qué pescado me recomendás?
 cp6 | Me vê uma cerveja bem gelada. | Dame una cerveza bien fría. | me vê = dame (para pedir) | Me vê duas cervejas bem geladas, por favor. | Dame dos cervezas bien frías, por favor.
 cp7 | Queria... | Quería... (para pedir) | más amable que "quero" | Queria uma água de coco, por favor. | Quería un agua de coco, por favor.
 cp8 | A conta, por favor. | La cuenta, por favor. | | Moço, a conta, por favor! | ¡Mozo, la cuenta, por favor!
 cp9 | gorjeta | propina (al mozo) | muchas cuentas ya traen 10 % de "serviço" | A gorjeta já está incluída na conta? | ¿La propina ya está incluida en la cuenta?
-cp10 | almoço / jantar | almuerzo / cena | | A gente vai jantar fora hoje? | ¿Salimos a cenar hoy?
+cp10a | almoço | almuerzo | almoçar = almorzar | O almoço é ao meio-dia. | El almuerzo es al mediodía.
+cp10b | jantar | cena; cenar | o jantar = la cena (cena = escena) | A gente vai jantar fora hoje? | ¿Salimos a cenar hoy?
 cp11 | tapioca | tapioca (panqueque de mandioca) | típica del Nordeste | Uma tapioca de queijo com coco, por favor. | Una tapioca de queso con coco, por favor.
 cp12 | Tá uma delícia! | ¡Está riquísimo! | | Esse peixe tá uma delícia! | ¡Este pescado está riquísimo!
 
@@ -273,15 +313,17 @@ cp12 | Tá uma delícia! | ¡Está riquísimo! | | Esse peixe tá uma delícia! 
 mv1 | Quanto fica a corrida até Ponta Negra? | ¿Cuánto sale el viaje hasta Ponta Negra? | corrida = viaje en taxi o Uber | Moço, quanto fica a corrida até o aeroporto? | Señor, ¿cuánto sale el viaje hasta el aeropuerto?
 mv2 | Tem transfer do aeroporto pra Pipa? | ¿Hay traslado del aeropuerto a Pipa? | | O transfer pra Pipa demora umas duas horas. | El traslado a Pipa tarda unas dos horas.
 mv3 | Onde é o ponto de ônibus? | ¿Dónde está la parada del colectivo? | ponto = parada | O ponto de ônibus fica do outro lado da rua. | La parada está del otro lado de la calle.
-mv4 | à direita / à esquerda / em frente | a la derecha / a la izquierda / derecho | | Vira à direita e segue em frente. | Doblá a la derecha y seguí derecho.
-mv5 | perto / longe | cerca / lejos | | É longe daqui? Dá pra ir a pé? | ¿Es lejos de acá? ¿Se puede ir caminando?
+mv4 | à direita / à esquerda / em frente | a la derecha / a la izquierda / derecho | | Vira à direita na praça. // A farmácia fica à esquerda. // Segue em frente até a praia. | Doblá a la derecha en la plaza. // La farmacia queda a la izquierda. // Seguí derecho hasta la playa.
+mv5a | perto | cerca | perto de = cerca de | O hostel fica perto da praia. | El hostel queda cerca de la playa.
+mv5b | longe | lejos | longe de = lejos de | É longe daqui? Dá pra ir a pé? | ¿Es lejos de acá? ¿Se puede ir caminando?
 mv6 | Pode me deixar aqui. | Me podés dejar acá. | | Pode me deixar aqui na esquina, obrigado. | Me podés dejar acá en la esquina, gracias.
-mv7 | aeroporto / voo | aeropuerto / vuelo | | O meu voo sai às duas da tarde. | Mi vuelo sale a las dos de la tarde.
+mv7a | aeroporto | aeropuerto | | Preciso ir pro aeroporto às seis. | Tengo que ir al aeropuerto a las seis.
+mv7b | voo | vuelo | se dice "vôu" | O meu voo sai às duas da tarde. | Mi vuelo sale a las dos de la tarde.
 
 ## Verbos
-vb8 | digo / diz / dizemos / dizem | decir: digo / decís / decimos / dicen | "Como se diz...?" = ¿Cómo se dice...? | Como se diz "valija" em português? | ¿Cómo se dice "valija" en portugués?
-vb9 | vejo / vê / vemos / veem | ver: veo / ves / vemos / ven | "A gente se vê!" = ¡Nos vemos! | A gente se vê amanhã na praia. | Nos vemos mañana en la playa.
-vb10 | dou / dá / damos / dão | dar: doy / das / damos / dan | "Dá pra...?" = ¿Se puede...? | Dá pra ir a pé até a praia? | ¿Se puede ir caminando hasta la playa?
+vb8 | digo / diz / dizemos / dizem | decir: digo / decís / decimos / dicen | "Como se diz...?" = ¿Cómo se dice...? | Eu sempre digo a verdade. // Como se diz "valija" em português? // Nós dizemos "bora" o tempo todo. // Eles dizem que a praia é linda. | Siempre digo la verdad. // ¿Cómo se dice "valija" en portugués? // Decimos "bora" todo el tiempo. // Dicen que la playa es hermosa.
+vb9 | vejo / vê / vemos / veem | ver: veo / ves / vemos / ven | "A gente se vê!" = ¡Nos vemos! | Da janela eu vejo o mar. // Você vê os golfinhos? // Nós vemos o pôr do sol na praia. // Eles veem um filme no hostel. | Desde la ventana veo el mar. // ¿Ves los delfines? // Vemos el atardecer en la playa. // Ven una película en el hostel.
+vb10 | dou / dá / damos / dão | dar: doy / das / damos / dan | "Dá pra...?" = ¿Se puede...? | Eu dou uma gorjeta pro garçom. // Dá pra ir a pé até a praia? // Damos uma volta na praça. // Eles dão aula de surf de manhã. | Le doy una propina al mozo. // ¿Se puede ir caminando hasta la playa? // Damos una vuelta por la plaza. // Dan clases de surf a la mañana.
 
 ## Gramática
 gr7 | tá | está / ok | "tá bom" = está bien, dale; "tá?" = ¿sí?, ¿ok? | Tá bom, te espero aqui. | Dale, te espero acá.
@@ -290,21 +332,26 @@ gr8 | Vou surfar amanhã. | Mañana voy a surfear. | vou + infinitivo = futuro (
 ## Playa y actividades
 pl1 | Pode olhar minhas coisas um minutinho? | ¿Me mirás las cosas un minuto? | | Vou dar um mergulho. Pode olhar minhas coisas um minutinho? | Me voy a meter al agua. ¿Me mirás las cosas un minuto?
 pl2 | Tem aula de surf pra iniciante? Quanto custa? | ¿Hay clase de surf para principiantes? ¿Cuánto sale? | | A aula de surf dura duas horas. | La clase de surf dura dos horas.
-pl3 | Quero alugar uma prancha. / Como tá o mar hoje? | Quiero alquilar una tabla. / ¿Cómo está el mar hoy? | prancha = tabla | O mar tá bom pra surfar hoje? | ¿El mar está bueno para surfear hoy?
+pl3a | Quero alugar uma prancha. | Quiero alquilar una tabla. | prancha = tabla | Oi! Quero alugar uma prancha por duas horas. | ¡Hola! Quiero alquilar una tabla por dos horas.
+pl3b | Como tá o mar hoje? | ¿Cómo está el mar hoy? | tá = está | E aí, como tá o mar hoje? Dá pra surfar? | Che, ¿cómo está el mar hoy? ¿Se puede surfear?
 pl4 | Com emoção ou sem emoção? | ¿Con o sin adrenalina? | te lo preguntan en el buggy de Genipabu | No passeio de buggy em Genipabu, quero com emoção! | ¡En el paseo en buggy por Genipabu, quiero con adrenalina!
-pl5 | Precisa saber nadar? / Quando a maré tá baixa? | ¿Hay que saber nadar? / ¿Cuándo está baja la marea? | maré = marea | Em Maracajaú, o mergulho é na maré baixa. | En Maracajaú, el buceo es con marea baja.
+pl5a | Precisa saber nadar? | ¿Hay que saber nadar? | precisa = hace falta | Pro mergulho, precisa saber nadar? | Para el buceo, ¿hay que saber nadar?
+pl5b | Quando a maré tá baixa? | ¿Cuándo está baja la marea? | maré = marea | Em Maracajaú, o mergulho é na maré baixa. | En Maracajaú, el buceo es con marea baja.
 pl6 | mergulho | buceo, zambullida | dar um mergulho = meterse al agua | Amanhã vou fazer mergulho em Maracajaú. | Mañana voy a hacer buceo en Maracajaú.
 pl7 | Vocês buscam no hotel? O que está incluído? | ¿Pasan a buscar por el alojamiento? ¿Qué incluye? | | O passeio inclui almoço? | ¿El paseo incluye almuerzo?
 pl8 | protetor solar | protector solar | | Esqueci o protetor solar no hostel. | Me olvidé el protector solar en el hostel.
-pl9 | guarda-sol / cadeira | sombrilla / silla (de playa) | | Quanto custa o aluguel do guarda-sol e de duas cadeiras? | ¿Cuánto sale alquilar la sombrilla y dos sillas?
+pl9a | guarda-sol | sombrilla | | Quanto custa o aluguel do guarda-sol? | ¿Cuánto sale alquilar la sombrilla?
+pl9b | cadeira | silla (de playa) | | Me vê duas cadeiras, por favor. | Dame dos sillas, por favor.
 pl10 | golfinhos | delfines | en Pipa se ven en la Baía dos Golfinhos | Dá pra ver golfinhos na Baía dos Golfinhos de manhã. | Se pueden ver delfines en la Bahía de los Delfines a la mañana.
 
 ## Social
-so1 | De onde você é? / Sou da Argentina. | ¿De dónde sos? / Soy de Argentina. | | Sou de Buenos Aires, na Argentina. | Soy de Buenos Aires, en Argentina.
+so1a | De onde você é? | ¿De dónde sos? | | Prazer! De onde você é? | ¡Un gusto! ¿De dónde sos?
+so1b | Sou da Argentina. | Soy de Argentina. | los países llevan artículo: da Argentina, do Brasil | Sou da Argentina, de Buenos Aires. | Soy de Argentina, de Buenos Aires.
 so2 | Prazer! | ¡Un gusto! | | Prazer, eu sou o Franco. | Un gusto, soy Franco.
 so3 | Trabalho como mecânico. | Trabajo de mecánico. | "O que você faz?" = ¿A qué te dedicás? | Eu trabalho como mecânico em Buenos Aires. | Trabajo de mecánico en Buenos Aires.
 so4 | Quanto tempo você vai ficar? | ¿Cuánto tiempo te vas a quedar? | | Vou ficar até o dia três de janeiro. | Me voy a quedar hasta el tres de enero.
-so5 | Bora pra praia? / Que horas a gente se encontra? | ¿Vamos a la playa? / ¿A qué hora nos encontramos? | bora = vamos | Bora tomar uma cerveja hoje à noite? | ¿Vamos a tomar una cerveza esta noche?
+so5a | Bora pra praia? | ¿Vamos a la playa? | bora = vamos | Tá um sol lindo, bora pra praia? | Hay un sol hermoso, ¿vamos a la playa?
+so5b | Que horas a gente se encontra? | ¿A qué hora nos encontramos? | a gente = nosotros | Fechou! Que horas a gente se encontra? | ¡Listo! ¿A qué hora nos encontramos?
 so6 | Qual é o seu Instagram? | ¿Cuál es tu Instagram? | | Me passa o seu Instagram? | ¿Me pasás tu Instagram?
 
 ## Números y horarios
@@ -313,8 +360,12 @@ nu2 | seis, sete, oito, nove, dez | seis, siete, ocho, nueve, diez | en los núm
 nu3 | vinte, trinta, cinquenta, cem | veinte, treinta, cincuenta, cien | desde 101: cento e... | A diária é cento e cinquenta reais. | La noche sale ciento cincuenta reales.
 nu4 | reais | reales (la plata de Brasil) | R$ 50 = cinquenta reais | Isso custa vinte reais. | Esto cuesta veinte reales.
 nu5 | Que horas são? | ¿Qué hora es? | | São duas e meia. | Son las dos y media.
-nu6 | de manhã / de tarde / de noite | a la mañana / a la tarde / a la noche | | O passeio sai às sete da manhã. | El paseo sale a las siete de la mañana.
-nu7 | hoje / amanhã / depois de amanhã | hoy / mañana / pasado mañana | | Depois de amanhã eu vou pra Natal. | Pasado mañana me voy a Natal.
+nu6a | de manhã | a la mañana | às sete da manhã = a las siete de la mañana | De manhã eu vou surfar. | A la mañana voy a surfear.
+nu6b | de tarde | a la tarde | | De tarde o sol é muito forte. | A la tarde el sol es muy fuerte.
+nu6c | de noite | a la noche | también se dice "à noite" | De noite a gente vai pro barzinho. | A la noche vamos al barcito.
+nu7a | hoje | hoy | | Hoje eu tô de folga. | Hoy tengo franco.
+nu7b | amanhã | mañana | se dice "amañá" | Amanhã a gente vai pra Pipa. | Mañana vamos a Pipa.
+nu7c | depois de amanhã | pasado mañana | | Depois de amanhã eu vou pra Natal. | Pasado mañana me voy a Natal.
 
 ## Emergencias
 em1 | Socorro! | ¡Socorro! / ¡Ayuda! | | Socorro! Alguém chama uma ambulância! | ¡Ayuda! ¡Que alguien llame a una ambulancia!
@@ -332,7 +383,7 @@ vb14 | comi | comí | -er e -ir: comi, bebi, dormi | Comi uma tapioca deliciosa.
 vb15 | gostei | me gustó | gostar lleva "de": gostei da praia | Gostei muito de Pipa! | ¡Me gustó mucho Pipa!
 
 ## Nordeste
-ne1 | Oxente! / Ôxe! | ¡Epa! / ¿Qué? | sorpresa o duda, muy nordestino | Oxente, cadê todo mundo? | ¡Epa! ¿Dónde está todo el mundo?
+ne1 | Oxente! / Ôxe! | ¡Epa! / ¿Qué? | sorpresa o duda, muy nordestino; Ôxe es la forma corta | Oxente, cadê todo mundo? // Ôxe, já acabou? | ¡Epa! ¿Dónde está todo el mundo? // ¿Qué? ¿Ya terminó?
 ne2 | Vixe! | ¡Uy! | | Vixe, esqueci a carteira! | ¡Uy, me olvidé la billetera!
 ne3 | massa | copado, buenísimo | | O show de ontem foi massa! | ¡El show de ayer estuvo buenísimo!
 ne4 | arretado | genial (o enojado, según el tono) | | Esse passeio foi arretado! | ¡Este paseo estuvo genial!
@@ -342,7 +393,8 @@ ne7 | malhar | burlarse (en Natal) | en el resto de Brasil es ir al gimnasio | P
 ne8 | cadê? | ¿dónde está? | se usa en todo Brasil | Cadê o meu chinelo? | ¿Dónde está mi ojota?
 
 ## Fiestas
-fi1 | Feliz Natal! / Feliz Ano Novo! | ¡Feliz Navidad! / ¡Feliz Año Nuevo! | | Feliz Natal pra você e sua família! | ¡Feliz Navidad para vos y tu familia!
+fi1a | Feliz Natal! | ¡Feliz Navidad! | Natal = Navidad (y también la ciudad) | Feliz Natal pra você e sua família! | ¡Feliz Navidad para vos y tu familia!
+fi1b | Feliz Ano Novo! | ¡Feliz Año Nuevo! | | Feliz Ano Novo! Que 2027 seja incrível! | ¡Feliz Año Nuevo! ¡Que el 2027 sea increíble!
 fi2 | Onde vai ser o réveillon? | ¿Dónde va a ser la fiesta de Año Nuevo? | réveillon = la noche del 31 | No réveillon todo mundo se veste de branco. | En Año Nuevo todos se visten de blanco.
 fi3 | pular sete ondas | saltar siete olas | tradición de Año Nuevo: un deseo por cada ola | À meia-noite a gente vai pular sete ondas. | A la medianoche vamos a saltar siete olas.
 `;
